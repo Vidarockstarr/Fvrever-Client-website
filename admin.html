@@ -133,6 +133,34 @@ th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{co
 .fvd-log.error .fvd-level{color:#ff7797}.fvd-log.warn .fvd-level{color:#f2c27d}.fvd-log.api .fvd-level{color:#aaa8ff}.fvd-log.upload .fvd-level{color:#ffabc0}.fvd-log.info .fvd-level{color:#72d9a0}
 .fvd-message{color:#f8edf3;white-space:pre-wrap}.fvd-empty{text-align:center;padding:35px;color:#887b8b}
 
+
+
+/* FVREVER ANALYTICS — destacado en navegación */
+.analytics-link{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:19px 2px 4px;padding:14px 13px;border-radius:13px;
+  color:#fff;text-decoration:none;font-size:12px;font-weight:900;
+  letter-spacing:.55px;position:relative;overflow:hidden;
+  background:linear-gradient(115deg,#f04c70 0%,#c43b83 52%,#7654c8 100%);
+  border:1px solid rgba(255,190,215,.55);
+  box-shadow:0 8px 26px rgba(237,65,103,.28),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.analytics-link:before{
+  content:"";position:absolute;inset:0;left:-120%;
+  width:70%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.19),transparent);
+  transition:left .55s ease;pointer-events:none;
+}
+.analytics-link:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 32px rgba(237,65,103,.4),0 0 22px rgba(168,110,220,.18)}
+.analytics-link:hover:before{left:150%}
+.analytics-link-main{display:flex;align-items:center;gap:10px;min-width:0}
+.analytics-link-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;
+  border-radius:9px;background:rgba(255,255,255,.17);font-size:17px}
+.analytics-link-copy{display:grid;gap:3px}
+.analytics-link-copy small{font-size:8px;letter-spacing:1.6px;color:rgba(255,255,255,.78);font-weight:800}
+.analytics-link-arrow{font-size:17px;color:#fff;opacity:.9}
+
 @media(max-width:950px){.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px);padding:25px 3%}.grid{grid-template-columns:1fr}}
 @media(max-width:760px){.gallery-slots{grid-template-columns:1fr}}
 @media(max-width:680px){.sidebar{transform:translateX(-100%);width:260px;transition:.25s}.sidebar.open{transform:none}.main{margin:0;width:100%;padding:20px 15px}.mobile-menu{display:inline-block;border:1px solid var(--line);background:#211621;color:var(--pink);padding:9px 12px;border-radius:8px}.topbar{margin-bottom:24px}.cards{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.status{display:none}.slot-preview,.editor-preview{height:185px;min-height:185px}.slot-content{padding:13px}.post-list-top{flex-direction:column}.fvd-stats{grid-template-columns:repeat(2,1fr)}.fvd-head{align-items:flex-start;flex-direction:column}#fvDebugPanel{right:8px;bottom:70px;width:calc(100vw - 16px);height:75vh}}
@@ -160,6 +188,13 @@ th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{co
 <div class="layout">
 <aside class="sidebar" id="sidebar">
 <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">FVREVER</div><div class="brand-sub">ADMINISTRACIÓN</div></div></div>
+<a class="analytics-link" href="https://fvrever-client-analytics.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir FVREVER Analytics en una nueva pestaña">
+  <span class="analytics-link-main">
+    <span class="analytics-link-icon">📊</span>
+    <span class="analytics-link-copy"><span>FVREVER ANALYTICS</span><small>ABRIR DASHBOARD</small></span>
+  </span>
+  <span class="analytics-link-arrow">↗</span>
+</a>
 <div class="nav-title">ESPACIO DE TRABAJO</div>
 <nav class="nav">
 <button class="active" data-section="overview"><span class="nav-icon">⌂</span>Resumen</button>
