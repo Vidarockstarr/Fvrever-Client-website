@@ -27,10 +27,11 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:35px}
+html{scroll-behavior:smooth;scroll-padding-top:35px;background:#100d13}
 body{
- background:var(--bg);color:var(--text);
+ background:transparent;color:var(--text);
  font-family:"DM Sans",sans-serif;overflow-x:hidden;
+ position:relative;isolation:isolate;
 }
 button,a{font:inherit}
 a{color:inherit;text-decoration:none}
@@ -40,21 +41,21 @@ button{cursor:pointer}
 /* BACKGROUND */
 
 .background{
- position:fixed;inset:0;z-index:0;
- overflow:hidden;background:#17101a;
+ position:fixed;inset:0;z-index:-1;
+ overflow:hidden;background:#17101a;pointer-events:none;
 }
 .background video{
- width:100%;height:100%;object-fit:cover;
- opacity:.42;filter:saturate(.78) brightness(.65);
+ display:block;width:100%;height:100%;object-fit:cover;
+ opacity:.78;filter:saturate(.92) brightness(.78);
 }
 .background::after{
- content:"";position:absolute;inset:0;
+ content:"";position:absolute;inset:0;pointer-events:none;
  background:
- linear-gradient(90deg,rgba(16,13,19,.94),rgba(16,13,19,.63) 55%,rgba(16,13,19,.78)),
- linear-gradient(0deg,#100d13 0%,transparent 45%,rgba(16,13,19,.25));
+ linear-gradient(90deg,rgba(16,13,19,.58),rgba(16,13,19,.28) 55%,rgba(16,13,19,.48)),
+ linear-gradient(0deg,rgba(16,13,19,.55) 0%,transparent 48%,rgba(16,13,19,.16));
 }
 .background-glow{
- position:fixed;z-index:0;width:600px;height:600px;
+ position:fixed;z-index:-1;width:600px;height:600px;
  border-radius:50%;background:rgba(226,54,100,.12);
  filter:blur(120px);top:5%;right:5%;pointer-events:none;
 }
@@ -457,8 +458,8 @@ button{cursor:pointer}
 
 body[data-theme="white"]{--bg:#f7f3f6;--text:#251a23;--muted:#786c77;--line:rgba(50,25,45,.13);--card-bg:linear-gradient(145deg,#fff,#f5edf2)}
 body[data-theme="white"] .background{background:#f8f3f6}
-body[data-theme="white"] .background video{opacity:.08;filter:brightness(1.5)}
-body[data-theme="white"] .background::after{background:rgba(255,248,252,.78)}
+body[data-theme="white"] .background video{opacity:.32;filter:brightness(1.12) saturate(.7)}
+body[data-theme="white"] .background::after{background:rgba(255,248,252,.48)}
 body[data-theme="white"] .sidebar{background:rgba(255,250,253,.94);border-color:#eadde5}
 body[data-theme="white"] .brand-name,body[data-theme="white"] .hero h1,body[data-theme="white"] .section-title,body[data-theme="white"] .feature-card h3,body[data-theme="white"] .update-card h3{color:#281b25}
 body[data-theme="white"] .nav-link{color:#766675}
@@ -808,6 +809,15 @@ body::after{
  .brand-mark::after,.eyebrow span:first-child,.hero h1 span,.hero::after{animation:none!important}
 }
 
+
+/* BACKGROUND VIDEO LAYER FIX */
+html,body{min-height:100%;background-color:#100d13}
+body{isolation:isolate;background:transparent}
+.background{position:fixed!important;inset:0!important;z-index:-1!important;display:block!important;visibility:visible!important}
+.background video{display:block!important;visibility:visible!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.background-glow{z-index:-1!important;pointer-events:none}
+main.main,.main{position:relative;z-index:1}
+.sidebar,.mobile-header{z-index:30}
 </style>
   <meta name="google-site-verification" content="qldcoawprNTbTL4zfd0WyT2LM3HirKgin1mtEFwgUcc" />
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -827,7 +837,7 @@ body::after{
 
 <div class="background">
  <video autoplay muted loop playsinline>
-  <source src="/videos/cherry.mp4" type="video/mp4">
+  <source src="/public/videos/cherry.mp4" type="video/mp4">
  </video>
 </div>
 <div class="background-glow"></div>
@@ -1937,38 +1947,49 @@ async function loadEverything(){
 
 loadEverything();
 
-/* VIDEO BACKGROUND — preserve the cherry video and retry common deployment paths */
+/* FVREVER BACKGROUND VIDEO — public/videos/cherry.mp4 */
+(()=>{
+ const wrap=document.querySelector(".background");
+ const video=wrap?.querySelector("video");
+ const source=video?.querySelector("source");
+ if(!wrap || !video || !source) return;
 
-const backgroundVideo=document.querySelector(".background video");
-const backgroundVideoSource=backgroundVideo?.querySelector("source");
+ // Vercel serves files inside /public from the site root.
+ source.src="/public/videos/cherry.mp4";
+ video.muted=true;
+ video.defaultMuted=true;
+ video.loop=true;
+ video.autoplay=true;
+ video.playsInline=true;
+ video.setAttribute("muted","");
+ video.setAttribute("autoplay","");
+ video.setAttribute("loop","");
+ video.setAttribute("playsinline","");
+ video.preload="auto";
 
-if(backgroundVideo && backgroundVideoSource){
- const videoPaths=["/videos/cherry.mp4","/public/videos/cherry.mp4"];
- let videoPathIndex=videoPaths.indexOf(backgroundVideoSource.getAttribute("src"));
- if(videoPathIndex<0)videoPathIndex=0;
-
- backgroundVideo.addEventListener("error",()=>{
-  videoPathIndex++;
-  if(videoPathIndex<videoPaths.length){
-   backgroundVideoSource.src=videoPaths[videoPathIndex];
-   backgroundVideo.load();
-   const playback=backgroundVideo.play();
-   if(playback?.catch)playback.catch(()=>{});
-  }else{
-   console.warn("FVREVER: cherry background video could not be loaded. Check public/videos/cherry.mp4.");
-  }
- });
-
- const startBackgroundVideo=()=>{
-  const playback=backgroundVideo.play();
-  if(playback?.catch)playback.catch(()=>{});
+ const showVideo=()=>{
+  video.style.visibility="visible";
+  video.style.opacity="";
  };
+ video.addEventListener("loadeddata",showVideo,{once:true});
+ video.addEventListener("canplay",showVideo);
+ video.addEventListener("error",()=>{
+  console.error("FVREVER background video failed to load:",source.src,
+   "Verify that public/videos/cherry.mp4 exists and is included in the Vercel deployment.");
+ });
+ const play=()=>{
+  const result=video.play();
+  if(result && typeof result.catch==="function"){
+   result.catch(error=>console.warn("FVREVER background autoplay was blocked:",error));
+  }
+ };
+ video.load();
  if(document.readyState==="loading"){
-  document.addEventListener("DOMContentLoaded",startBackgroundVideo,{once:true});
+  document.addEventListener("DOMContentLoaded",play,{once:true});
  }else{
-  startBackgroundVideo();
+  play();
  }
-}
+})();
 
 /* PREMIUM MICRO-INTERACTIONS */
 const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
