@@ -183,10 +183,38 @@ th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{co
 #ticketDetails{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
 @media(max-width:680px){.ticket-admin-item{align-items:stretch;flex-direction:column}.ticket-row-actions{justify-content:flex-start}.ticket-row-actions button{flex:1}}
 
+
+/* LOGIN INTEGRADO — el acceso y el panel viven en admin.html */
+.layout{display:none!important}
+body.admin-authenticated .layout{display:flex!important}
+#adminLogin{position:fixed;inset:0;z-index:200000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#422033 0%,#17101c 48%,#0d0a10 100%)}
+#adminLogin.hidden{display:none!important}
+.login-card{width:min(430px,100%);padding:34px;border:1px solid #704154;border-radius:22px;background:linear-gradient(145deg,rgba(35,25,39,.98),rgba(18,13,22,.98));box-shadow:0 28px 90px #0009}
+.login-mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#ff7896,#c5264d);font:900 25px 'Space Grotesk';margin-bottom:23px}
+.login-card h1{font:700 25px 'Space Grotesk';margin:0 0 8px}.login-card p{font-size:12px;line-height:1.7;color:var(--muted);margin-bottom:23px}
+.login-card .field{margin-bottom:15px}.login-card .field input{padding:14px;font-size:13px}
+#loginError{display:none;padding:11px 13px;margin:0 0 14px;border:1px solid #8b3d55;border-radius:9px;background:#351923;color:#ffb4c5;font-size:11px;line-height:1.5}
+#loginError.show{display:block}
+#loginSubmit{width:100%;padding:14px;font-size:11px}
+.login-foot{margin-top:18px!important;margin-bottom:0!important;text-align:center;font-size:10px!important;color:#837584!important}
+
 </style>
 </head>
 
 <body>
+<div id="adminLogin" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+ <form class="login-card" id="adminLoginForm" autocomplete="on">
+  <div class="login-mark">F</div>
+  <div class="eyebrow">FVREVER · ACCESO PRIVADO</div>
+  <h1 id="loginTitle">Panel de administración</h1>
+  <p>Inicia sesión para acceder al espacio de trabajo de FVREVER.</p>
+  <div id="loginError" role="alert"></div>
+  <div class="field"><label for="loginUsername">USUARIO</label><input id="loginUsername" name="username" type="text" value="fvrever" autocomplete="username" maxlength="100" required></div>
+  <div class="field"><label for="loginPassword">CONTRASEÑA</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="1024" required></div>
+  <button class="btn primary" id="loginSubmit" type="submit">INICIAR SESIÓN</button>
+  <p class="login-foot">Acceso restringido · FVREVER Client</p>
+ </form>
+</div>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
 <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">FVREVER</div><div class="brand-sub">ADMINISTRACIÓN</div></div></div>
@@ -650,12 +678,13 @@ async function api(url,opt={}){
    ...(opt.headers||{})
   }
  });
- if(r.status===401){
-  FVDEBUG.warn("Sesión no autorizada. Redirigiendo al login.");
-  location.replace("/dashboard.html");
-  throw Error("La sesión ha caducado.");
- }
  let d=await r.json().catch(()=>({}));
+ if(r.status===401){
+  const error=new Error(d.error||"No hay una sesión válida.");
+  error.status=401;
+  FVDEBUG.warn("API rechazó la sesión.",{url,status:401});
+  throw error;
+ }
  if(!r.ok){
   FVDEBUG.error("API devolvió un error.",{url,status:r.status,error:d.error||"Error en la solicitud"});
   throw Error(d.error||"Error en la solicitud");
@@ -1302,25 +1331,64 @@ $("refreshKeys").onclick=refreshKeys;
 $("keyStatus").onchange=loadKeys;
 $("keySearch").onkeydown=e=>{if(e.key==="Enter")loadKeys()};
 
+function showLogin(message=""){
+ document.body.classList.remove("admin-authenticated");
+ $("adminLogin").classList.remove("hidden");
+ $("loginError").textContent=message;
+ $("loginError").classList.toggle("show",!!message);
+ $("loginPassword").value="";
+ setTimeout(()=>$("loginUsername").focus(),50);
+}
+
+function showAdmin(){
+ $("adminLogin").classList.add("hidden");
+ document.body.classList.add("admin-authenticated");
+}
+
+$("adminLoginForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=$("loginSubmit");
+ const username=$("loginUsername").value.trim();
+ const password=$("loginPassword").value;
+ if(!username||!password){showLogin("Introduce tu usuario y contraseña.");return;}
+ button.disabled=true;button.textContent="VERIFICANDO...";
+ $("loginError").classList.remove("show");
+ try{
+  await api("/api/login",{method:"POST",body:JSON.stringify({username,password})});
+  FVDEBUG.info("Credenciales aceptadas; verificando cookie de sesión.");
+  const session=await api("/api/me");
+  if(!session.authenticated)throw new Error("El servidor no reconoció la sesión recién creada. Revisa SESSION_SECRET y la cookie.");
+  showAdmin();
+  $("sessionInfo").textContent="Autenticado como "+session.username+".";
+  FVDEBUG.info("Inicio de sesión completado.");
+  await loadContent();await refreshKeys();await loadTickets();
+ }catch(e){
+  FVDEBUG.error("No se pudo iniciar sesión.",e);
+  showLogin(e.message||"No se pudo iniciar sesión.");
+ }finally{button.disabled=false;button.textContent="INICIAR SESIÓN";}
+});
+
 async function verifySession(){
  try{
-  let d=await api("/api/me");
-  if(!d.authenticated||d.username!=="fvrever")return location.replace("/dashboard.html");
+  const d=await api("/api/me");
+  if(!d.authenticated){showLogin();return;}
+  showAdmin();
   $("sessionInfo").textContent="Autenticado como "+d.username+".";
   FVDEBUG.info("Sesión administrativa verificada.");
-  await loadContent();
-  await refreshKeys();
-  await loadTickets();
+  await loadContent();await refreshKeys();await loadTickets();
  }catch(e){
+  if(e.status===401){showLogin();return;}
   $("sessionInfo").textContent="No se pudo verificar la sesión.";
   FVDEBUG.error("No se pudo verificar la sesión.",e);
+  showLogin(e.message||"No se pudo verificar la sesión.");
  }
 }
 
 $("logoutButton").onclick=async()=>{
  FVDEBUG.info("Cerrando sesión administrativa.");
- try{await fetch("/api/logout",{method:"POST",credentials:"same-origin"})}
- finally{location.replace("/dashboard.html")}
+ try{await fetch("/api/logout",{method:"POST",credentials:"same-origin"});}
+ catch(e){FVDEBUG.error("Error cerrando sesión.",e);}
+ showLogin("Sesión cerrada correctamente.");
 };
 
 resetPostEditor();
