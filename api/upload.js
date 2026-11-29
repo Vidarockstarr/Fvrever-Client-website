@@ -1,6 +1,8 @@
 
 const { readSession } = require("../lib/auth");
 
+const MAX_RELEASE_SIZE = 5 * 1024 * 1024 * 1024; // 5 GB
+
 const IMAGE_TYPES = [
   "image/jpeg",
   "image/png",
@@ -85,6 +87,11 @@ module.exports = async function handler(req, res) {
           allowedContentTypes: isGallery
             ? IMAGE_TYPES
             : RELEASE_TYPES,
+
+          ...(isRelease
+            ? { maximumSizeInBytes: MAX_RELEASE_SIZE }
+            : {}),
+
           addRandomSuffix: true
         };
       },
