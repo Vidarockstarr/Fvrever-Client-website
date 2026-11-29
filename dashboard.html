@@ -1,279 +1,2028 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09080d">
-  <title>FVREVER | Dashboard Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d13">
+<meta name="description" content="FVREVER CLIENT — Your Minecraft experience, redesigned.">
+<title>FVREVER CLIENT — Enter the FVREVER Client</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(ellipse at 50% 0%, #52202f 0%, transparent 48%),
-        linear-gradient(145deg, #100c14, #08080c 65%);
-      color: #fff;
-      font-family: Inter, Arial, sans-serif;
-    }
+<style>
+:root{
+ --bg:#100d13;
+ --panel:#211923;
+ --pink:#f08aa8;
+ --red:#ed4167;
+ --red2:#ff587b;
+ --text:#fff7fa;
+ --muted:#a99ca9;
+ --line:rgba(255,255,255,.09);
+ --sidebar:245px;
+ --card-bg:linear-gradient(145deg,rgba(40,30,42,.82),rgba(24,19,28,.75));
+ --shadow:0 20px 65px rgba(0,0,0,.25);
+}
 
-    .login {
-      width: 100%;
-      max-width: 430px;
-      padding: 42px;
-      background: rgba(20, 17, 25, .94);
-      border: 1px solid rgba(255, 130, 166, .2);
-      border-radius: 22px;
-      box-shadow: 0 25px 100px rgba(0, 0, 0, .5);
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:35px;background:#100d13}
+body{
+ background:transparent;color:var(--text);
+ font-family:"DM Sans",sans-serif;overflow-x:hidden;
+ position:relative;isolation:isolate;
+}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+::selection{background:var(--red);color:white}
 
-    .logo {
-      width: 64px;
-      height: 64px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 22px;
-      border-radius: 19px;
-      background: linear-gradient(135deg, #ff82a6, #d92e64);
-      color: #180810;
-      font-size: 28px;
-      font-weight: 950;
-      box-shadow: 0 8px 35px #e83c7540;
-    }
+/* BACKGROUND */
 
-    .eyebrow {
-      color: #ff82a6;
-      font-size: 10px;
-      letter-spacing: 4px;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 12px;
-    }
+.background{
+ position:fixed;inset:0;z-index:-1;
+ overflow:hidden;background:#17101a;pointer-events:none;
+}
+.background video{
+ display:block;width:100%;height:100%;object-fit:cover;
+ opacity:.78;filter:saturate(.92) brightness(.78);
+}
+.background::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+ linear-gradient(90deg,rgba(16,13,19,.58),rgba(16,13,19,.28) 55%,rgba(16,13,19,.48)),
+ linear-gradient(0deg,rgba(16,13,19,.55) 0%,transparent 48%,rgba(16,13,19,.16));
+}
+.background-glow{
+ position:fixed;z-index:-1;width:600px;height:600px;
+ border-radius:50%;background:rgba(226,54,100,.12);
+ filter:blur(120px);top:5%;right:5%;pointer-events:none;
+}
 
-    h1 {
-      text-align: center;
-      font-size: 27px;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
+/* SIDEBAR */
 
-    .subtitle {
-      text-align: center;
-      color: #918895;
-      font-size: 13px;
-      margin-bottom: 35px;
-      line-height: 1.6;
-    }
+.sidebar{
+ position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:20;
+ display:flex;flex-direction:column;padding:29px 19px 22px;
+ background:rgba(16,12,19,.91);
+ border-right:1px solid var(--line);
+ backdrop-filter:blur(24px);
+}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 32px}
+.brand-mark{
+ width:42px;height:42px;border-radius:14px;display:grid;
+ place-items:center;background:linear-gradient(145deg,#ff7896,#c5264d);
+ color:white;font-family:"Space Grotesk";font-weight:800;font-size:20px;
+ box-shadow:0 7px 24px rgba(237,65,103,.25);
+}
+.brand-name{font-family:"Space Grotesk";font-size:17px;font-weight:700;letter-spacing:1.5px}
+.brand-sub{color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
+.nav-label{color:#817581;font-size:10px;font-weight:700;letter-spacing:2px;padding:0 12px;margin:8px 0 12px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav-link{
+ display:flex;align-items:center;gap:13px;padding:12px 13px;
+ border-radius:12px;color:#b8acb9;font-size:13px;font-weight:600;
+ transition:.25s;border:1px solid transparent;position:relative;
+}
+.nav-link svg{width:18px;height:18px;opacity:.8;flex-shrink:0}
+.nav-link:hover{color:white;background:rgba(255,255,255,.055);transform:translateX(3px)}
+.nav-link.active{
+ color:white;background:linear-gradient(100deg,rgba(237,65,103,.19),rgba(237,65,103,.045));
+ border-color:rgba(237,65,103,.2);
+}
+.nav-link.active::before{
+ content:"";position:absolute;left:0;top:25%;height:50%;width:3px;
+ border-radius:5px;background:var(--pink);box-shadow:0 0 12px var(--pink);
+}
+.nav-link.active svg{color:var(--pink)}
+.nav-link.download-nav{
+ color:white;background:linear-gradient(110deg,#e83c63,#b92149);
+ box-shadow:0 7px 23px rgba(220,43,83,.22);
+ border:1px solid rgba(255,255,255,.13);margin-top:8px;
+}
+.nav-link.download-nav:hover{
+ background:linear-gradient(110deg,#ff587d,#d62c56);
+ box-shadow:0 9px 30px rgba(220,43,83,.36);
+ transform:translateY(-2px);
+}
+.sidebar-bottom{margin-top:auto}
+.sidebar-note{
+ padding:15px;border-radius:15px;
+ background:linear-gradient(145deg,rgba(237,65,103,.13),rgba(255,255,255,.025));
+ border:1px solid rgba(237,65,103,.16);
+}
+.sidebar-note strong{font-size:12px;display:block;margin-bottom:5px}
+.sidebar-note p{color:var(--muted);font-size:11px;line-height:1.6}
+.sidebar-footer{color:#766b78;font-size:10px;padding:18px 7px 0}
 
-    label {
-      display: block;
-      color: #c9c0ce;
-      font-size: 12px;
-      font-weight: 700;
-      margin: 20px 0 9px;
-    }
+/* MAIN */
 
-    input {
-      width: 100%;
-      padding: 15px;
-      background: #0d0b11;
-      color: white;
-      border: 1px solid #302631;
-      border-radius: 10px;
-      outline: none;
-      font-size: 14px;
-      transition: .2s;
-    }
+.main{position:relative;z-index:1;margin-left:var(--sidebar);min-height:100vh}
+.topbar{
+ height:76px;display:flex;align-items:center;justify-content:flex-end;
+ padding:0 6%;border-bottom:1px solid rgba(255,255,255,.055);
+ background:rgba(16,13,19,.23);backdrop-filter:blur(12px);
+}
+.top-status{display:flex;align-items:center;gap:9px;color:#c7bac6;font-size:11px;letter-spacing:.5px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#8bd9a9;box-shadow:0 0 12px #8bd9a9}
 
-    input:focus {
-      border-color: #ff82a6;
-      box-shadow: 0 0 0 3px #ff82a61c;
-    }
+/* HERO */
 
-    button {
-      width: 100%;
-      margin-top: 27px;
-      padding: 16px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(100deg, #ff91b0, #e13b70);
-      color: #200b13;
-      font-weight: 900;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      cursor: pointer;
-      transition: .2s;
-    }
+.hero{
+ min-height:calc(100vh - 76px);display:flex;align-items:center;
+ padding:80px 8%;position:relative;isolation:isolate;
+}
+.hero-content{width:100%;max-width:780px;min-width:0;animation:appear .9s ease both}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:10px;max-width:100%;
+ color:#ffc1d0;border:1px solid rgba(240,138,168,.28);
+ background:rgba(237,65,103,.10);border-radius:30px;
+ padding:9px 15px;font-size:10px;letter-spacing:2px;font-weight:700;
+ margin-bottom:30px;
+}
+.eyebrow span:first-child{
+ width:6px;height:6px;flex-shrink:0;background:var(--pink);
+ border-radius:50%;box-shadow:0 0 10px var(--pink);
+}
+.hero h1{
+ font-family:"Space Grotesk";font-size:clamp(48px,7.3vw,94px);
+ line-height:1.02;letter-spacing:-5px;font-weight:700;
+ overflow-wrap:break-word;
+}
+.hero h1 span{
+ display:block;width:fit-content;max-width:100%;
+ color:var(--pink);
+ background:linear-gradient(100deg,#ffd0dc,#ef6689 55%,#d93c66);
+ background-clip:text;-webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;padding-bottom:9px;
+}
+.hero-description{color:#d0c4d0;font-size:15px;line-height:1.9;max-width:510px;margin-top:25px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:35px}
+.btn{
+ min-height:54px;padding:0 24px;display:inline-flex;
+ align-items:center;justify-content:center;gap:11px;
+ border-radius:13px;font-size:12px;font-weight:800;
+ letter-spacing:.7px;transition:.25s;border:1px solid transparent;
+ position:relative;overflow:hidden;
+}
+.btn svg{width:17px;height:17px;flex-shrink:0}
+.btn-primary{
+ color:white;background:linear-gradient(110deg,#f04c70,#c92750);
+ box-shadow:0 8px 28px rgba(225,48,91,.32),inset 0 1px rgba(255,255,255,.2);
+}
+.btn-primary:hover{
+ transform:translateY(-4px) scale(1.025);
+ box-shadow:0 13px 38px rgba(225,48,91,.48);
+ background:linear-gradient(110deg,#ff6687,#df315d);
+}
+.btn-secondary{
+ color:#fff0f5;background:rgba(255,255,255,.075);
+ border-color:rgba(255,255,255,.15);backdrop-filter:blur(12px);
+}
+.btn-secondary:hover{background:rgba(255,255,255,.13);transform:translateY(-3px)}
+.hero-footnote{margin-top:23px;color:#a99ca9;font-size:11px;letter-spacing:1.1px}
 
-    button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.1);
-      box-shadow: 0 8px 28px #e83c7540;
-    }
+/* SECTIONS */
 
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-      transform: none;
-    }
+.section{padding:105px 8%;border-top:1px solid rgba(255,255,255,.055);position:relative}
+.section-heading{margin-bottom:42px}
+.section-kicker{
+ color:var(--pink);font-size:10px;font-weight:800;
+ letter-spacing:2.5px;margin-bottom:12px;
+ display:flex;align-items:center;gap:10px;
+}
+.section-kicker::before{content:"";width:22px;height:1px;background:var(--pink)}
+.section-title{
+ font-family:"Space Grotesk";font-size:clamp(30px,4vw,46px);
+ letter-spacing:-1.8px;line-height:1.12;
+}
+.section-description{color:var(--muted);font-size:13px;line-height:1.8;margin-top:14px;max-width:570px}
 
-    #message {
-      min-height: 20px;
-      margin-top: 17px;
-      text-align: center;
-      font-size: 12px;
-      color: #ff819e;
-    }
+/* FEATURES */
 
-    .footer {
-      margin-top: 30px;
-      padding-top: 20px;
-      border-top: 1px solid #302631;
-      color: #77707d;
-      text-align: center;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-    }
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.feature-card{
+ padding:27px;border:1px solid var(--line);border-radius:19px;
+ background:var(--card-bg);transition:.3s;min-height:195px;
+ position:relative;overflow:hidden;
+}
+.feature-card:hover{
+ transform:translateY(-7px);border-color:rgba(240,138,168,.38);
+ background:linear-gradient(145deg,rgba(64,37,53,.85),rgba(29,21,32,.9));
+ box-shadow:0 15px 40px rgba(0,0,0,.18);
+}
+.feature-icon{
+ width:45px;height:45px;display:grid;place-items:center;
+ border-radius:14px;background:rgba(237,65,103,.13);
+ color:#ff9db5;margin-bottom:21px;border:1px solid rgba(237,65,103,.12);
+ font-size:21px;
+}
+.feature-card h3{font-family:"Space Grotesk";font-size:15px;margin-bottom:9px}
+.feature-card p{color:var(--muted);font-size:12px;line-height:1.8}
 
-    .back {
-      display: block;
-      margin-top: 22px;
-      text-align: center;
-      color: #a69aa9;
-      font-size: 12px;
-      text-decoration: none;
-    }
+/* GALLERY */
 
-    .back:hover {
-      color: #ff91b0;
-    }
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.gallery-card{
+ min-height:215px;border:1px solid var(--line);border-radius:19px;
+ overflow:hidden;position:relative;background:
+ radial-gradient(ellipse at 80% 20%,rgba(238,91,132,.18),transparent 45%),
+ linear-gradient(135deg,#30202e,#17121c 75%);
+ display:flex;align-items:flex-end;padding:25px;transition:.3s;isolation:isolate;
+}
+.gallery-card:nth-child(2){background:linear-gradient(135deg,#282238,#17121c)}
+.gallery-card:nth-child(3){background:linear-gradient(135deg,#30202b,#17121c)}
+.gallery-card:nth-child(4){background:linear-gradient(135deg,#222738,#17121c)}
+.gallery-card:hover{transform:translateY(-5px);border-color:rgba(240,138,168,.4)}
+.gallery-card>img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ transition:transform .5s;transform:scale(var(--gallery-zoom,1));
+ object-position:var(--gallery-position,50% 50%);z-index:-1;
+}
+.gallery-card:hover>img{transform:scale(var(--hover-zoom,1.04))}
+.gallery-card::after{
+ content:"";position:absolute;inset:20% 0 0;z-index:0;
+ background:linear-gradient(transparent,rgba(8,6,10,.92));pointer-events:none;
+}
+.gallery-placeholder{position:relative;z-index:1}
+.gallery-placeholder span{color:#ffabc0;font-size:9px;font-weight:800;letter-spacing:2px}
+.gallery-placeholder h3{font-family:"Space Grotesk";font-size:20px;margin-top:7px}
+.gallery-placeholder p{color:#c4b5c3;font-size:11px;margin-top:5px;line-height:1.6}
 
-    @media(max-width: 480px) {
-      .login {
-        padding: 30px 23px;
-      }
-    }
-  </style>
+/* CHANGELOG */
+
+.update-list{display:grid;gap:14px}
+.update-card{
+ padding:23px 25px;display:flex;align-items:flex-start;gap:20px;
+ border-radius:17px;border:1px solid var(--line);
+ background:rgba(30,23,33,.78);transition:.25s;
+}
+.update-card:hover{transform:translateY(-3px);border-color:rgba(240,138,168,.3)}
+.version{
+ color:#ffb2c5;background:rgba(237,65,103,.13);
+ border:1px solid rgba(237,65,103,.2);
+ padding:9px 12px;border-radius:9px;font-size:11px;font-weight:800;white-space:nowrap;
+}
+.update-card h3{font-family:"Space Grotesk";font-size:15px;margin-bottom:6px}
+.update-card p{color:var(--muted);font-size:12px;line-height:1.7}
+.post-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:9px;color:#a99ca9;font-size:10px}
+.post-category{color:#ffb2c5;background:rgba(237,65,103,.12);padding:5px 8px;border-radius:6px;font-weight:800;text-transform:uppercase}
+.post-image{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin:14px 0;border:1px solid rgba(255,255,255,.08)}
+.post-body{white-space:pre-wrap;line-height:1.85;color:#d1c5d1;font-size:12px;margin-top:12px}
+.post-read{background:none;border:0;color:#ffadc1;font-size:11px;font-weight:800;margin-top:13px;padding:0}
+.post-featured{border-color:rgba(240,138,168,.38);background:linear-gradient(130deg,rgba(78,37,55,.48),rgba(30,23,33,.82))}
+.post-empty{padding:27px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px;text-align:center;background:rgba(255,255,255,.015)}
+
+/* DOWNLOAD */
+
+.download-section{padding-bottom:115px}
+.download-panel{
+ position:relative;overflow:hidden;padding:65px 48px;border-radius:25px;
+ border:1px solid rgba(255,137,168,.26);
+ background:
+ radial-gradient(ellipse at 90% 10%,rgba(244,76,117,.25),transparent 45%),
+ linear-gradient(120deg,rgba(65,30,48,.94),rgba(27,19,31,.97));
+ box-shadow:0 20px 70px rgba(0,0,0,.22);
+}
+.download-panel::after{
+ content:"FV";position:absolute;right:5%;top:50%;transform:translateY(-50%);
+ font-family:"Space Grotesk";font-size:clamp(130px,23vw,260px);
+ font-weight:800;color:rgba(255,255,255,.035);pointer-events:none;
+}
+.download-panel-content{position:relative;z-index:1}
+.download-panel h2{font-family:"Space Grotesk";font-size:clamp(30px,4vw,48px);letter-spacing:-2px;max-width:580px;line-height:1.12}
+.download-panel p{color:#c7b4c2;font-size:13px;line-height:1.8;max-width:490px;margin:15px 0 27px}
+.download-panel .btn{min-height:59px;padding:0 29px;font-size:13px}
+
+/* FOOTER */
+
+.footer{
+ padding:27px 8%;border-top:1px solid var(--line);color:#827582;
+ font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+.footer-dashboard{color:#a99ca9;font-size:9px;opacity:.22;padding:4px 8px}
+.footer-dashboard:hover{opacity:.9;color:#ffb2c5}
+
+/* MODAL BASE */
+
+.modal{
+ position:fixed;inset:0;z-index:50;display:none;
+ align-items:center;justify-content:center;padding:20px;
+ background:rgba(8,6,10,.82);backdrop-filter:blur(13px);
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(490px,100%);padding:30px;border-radius:22px;
+ background:#211923;border:1px solid rgba(255,255,255,.12);
+ box-shadow:0 25px 90px rgba(0,0,0,.5);
+ animation:modalIn .25s ease;max-height:90vh;overflow:auto;
+}
+.modal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.modal-top h2{font-family:"Space Grotesk";font-size:22px}
+.close-modal{
+ border:0;color:#b8aab8;background:rgba(255,255,255,.07);
+ width:35px;height:35px;border-radius:10px;font-size:20px;
+}
+.modal-description{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:22px}
+.modal-message{font-size:11px;margin-top:15px;min-height:16px;color:#ffb2c5;text-align:center}
+.modal-message.error{color:#ff718b}
+.modal-message.success{color:#9ce8b6}
+
+/* CODE INPUT DESIGN */
+
+.code-label{
+ display:flex;justify-content:space-between;align-items:center;
+ color:#cdbdca;font-size:10px;font-weight:800;letter-spacing:1.5px;
+ margin-bottom:12px;
+}
+.code-label small{color:#8e7d8b;font-size:9px;letter-spacing:.5px;font-weight:500}
+.code-entry{
+ display:flex;align-items:center;justify-content:center;
+ gap:7px;width:100%;margin-bottom:18px;
+}
+.code-group{display:flex;gap:5px;min-width:0}
+.code-separator{color:#f08aa8;font-size:18px;font-weight:800;padding:0 1px}
+.code-cell{
+ width:34px;height:48px;min-width:0;
+ border:1px solid rgba(255,255,255,.13);
+ border-radius:9px;background:rgba(0,0,0,.24);
+ color:white;text-align:center;text-transform:uppercase;
+ font-family:"Space Grotesk";font-size:18px;font-weight:700;
+ outline:none;caret-color:#ff8eaa;transition:.18s;
+}
+.code-cell:focus{
+ border-color:#f08aa8;background:rgba(237,65,103,.13);
+ box-shadow:0 0 0 3px rgba(240,138,168,.12),0 0 18px rgba(237,65,103,.12);
+ transform:translateY(-2px);
+}
+.code-cell.filled{border-color:rgba(240,138,168,.55);background:rgba(237,65,103,.10)}
+.code-cell.invalid{border-color:#ff587b;animation:shake .3s}
+.code-preview{
+ padding:15px 14px;border-radius:13px;
+ background:rgba(255,255,255,.035);
+ border:1px solid rgba(255,255,255,.075);
+ margin-bottom:18px;
+}
+.preview-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ color:#bba9b9;font-size:9px;font-weight:800;letter-spacing:1.5px;margin-bottom:12px;
+}
+.preview-heading span:last-child{color:#7f7180;font-weight:500;letter-spacing:.4px}
+.preview-code{display:flex;align-items:center;justify-content:center;gap:5px}
+.preview-char{
+ width:27px;height:31px;display:grid;place-items:center;
+ border-radius:6px;background:#30212e;border:1px solid rgba(240,138,168,.3);
+ color:#ffc1d0;font-family:"Space Grotesk";font-size:12px;font-weight:700;
+}
+.preview-dash{color:#f08aa8;font-size:13px;font-weight:800}
+.code-hint{font-size:10px;color:#8f808e;line-height:1.6;margin-top:11px;text-align:center}
+.modal-box .btn{width:100%}
+.modal-box .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* SUCCESS VIEW */
+
+.success-view{display:none;text-align:center;animation:successIn .5s ease}
+.success-view.active{display:block}
+.redeem-form.hidden{display:none}
+.success-icon{
+ width:76px;height:76px;margin:8px auto 20px;
+ border-radius:25px;display:grid;place-items:center;
+ background:linear-gradient(145deg,rgba(112,222,157,.2),rgba(71,175,119,.08));
+ border:1px solid rgba(139,217,169,.38);
+ box-shadow:0 0 35px rgba(139,217,169,.12);
+ animation:successPop .55s cubic-bezier(.2,1.4,.4,1);
+}
+.success-icon svg{width:37px;height:37px;stroke:#9ce8b6;stroke-width:2.5;fill:none}
+.success-view h2{
+ font-family:"Space Grotesk";font-size:27px;letter-spacing:-1px;
+ color:#fff7fa;margin-bottom:10px;
+}
+.success-view>p{font-size:12px;color:#b9abb8;line-height:1.8;margin-bottom:23px}
+.downloads-box{
+ text-align:left;border:1px solid rgba(240,138,168,.2);
+ background:linear-gradient(145deg,rgba(237,65,103,.10),rgba(255,255,255,.025));
+ border-radius:15px;padding:17px;margin:20px 0;
+}
+.downloads-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.downloads-heading svg{width:19px;height:19px;stroke:#ff9db5;fill:none;stroke-width:1.8}
+.downloads-heading h3{font-family:"Space Grotesk";font-size:13px;letter-spacing:.5px}
+.downloads-empty{
+ border:1px dashed rgba(255,255,255,.12);border-radius:11px;
+ padding:19px 13px;text-align:center;
+}
+.downloads-empty .empty-icon{font-size:23px;margin-bottom:8px}
+.downloads-empty strong{display:block;color:#f5dce5;font-size:11px;margin-bottom:5px}
+.downloads-empty p{color:#9c8b9a;font-size:10px;line-height:1.7}
+.success-note{color:#8e7e8c;font-size:10px;line-height:1.6;margin-top:15px}
+
+/* SETTINGS */
+
+.settings-trigger{
+ position:fixed;right:22px;bottom:22px;z-index:30;
+ width:46px;height:46px;border-radius:15px;
+ border:1px solid rgba(255,255,255,.16);
+ background:rgba(28,20,31,.88);color:#ffb2c5;
+ backdrop-filter:blur(15px);box-shadow:0 8px 25px #0005;
+ transition:.25s;font-size:18px;
+}
+.settings-trigger:hover{transform:translateY(-4px) rotate(25deg);border-color:var(--pink)}
+.settings-panel{
+ position:fixed;right:22px;bottom:78px;width:min(310px,calc(100vw - 35px));
+ z-index:31;padding:20px;border-radius:17px;background:#211923;
+ border:1px solid #ffffff20;box-shadow:0 20px 65px #0008;
+ display:none;animation:modalIn .2s ease;
+}
+.settings-panel.open{display:block}
+.settings-panel h3{font:700 16px "Space Grotesk";margin-bottom:17px}
+.setting-group{margin-top:15px}
+.setting-group label{display:block;color:#bbaaba;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+.setting-group select{
+ width:100%;padding:11px;background:#100d14;
+ border:1px solid #443344;border-radius:9px;color:white;outline:none;
+}
+.settings-note{font-size:10px;color:#9c8c9b;line-height:1.6;margin-top:15px}
+.mobile-header{display:none;z-index:15}
+
+/* ANIMATIONS */
+
+.reveal{opacity:0;transform:translate3d(0,28px,0) scale(.985);filter:blur(5px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform,filter}
+.reveal.visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);will-change:auto}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes successIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes successPop{0%{opacity:0;transform:scale(.5) rotate(-12deg)}75%{transform:scale(1.12) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* WHITE THEME */
+
+body[data-theme="white"]{--bg:#f7f3f6;--text:#251a23;--muted:#786c77;--line:rgba(50,25,45,.13);--card-bg:linear-gradient(145deg,#fff,#f5edf2)}
+body[data-theme="white"] .background{background:#f8f3f6}
+body[data-theme="white"] .background video{opacity:.32;filter:brightness(1.12) saturate(.7)}
+body[data-theme="white"] .background::after{background:rgba(255,248,252,.48)}
+body[data-theme="white"] .sidebar{background:rgba(255,250,253,.94);border-color:#eadde5}
+body[data-theme="white"] .brand-name,body[data-theme="white"] .hero h1,body[data-theme="white"] .section-title,body[data-theme="white"] .feature-card h3,body[data-theme="white"] .update-card h3{color:#281b25}
+body[data-theme="white"] .nav-link{color:#766675}
+body[data-theme="white"] .nav-link:hover{color:#241923;background:#f3e7ed}
+body[data-theme="white"] .nav-link.active{color:#a9274c}
+body[data-theme="white"] .topbar{background:#ffffff99;border-color:#eadde5}
+body[data-theme="white"] .top-status,body[data-theme="white"] .hero-description{color:#665966}
+body[data-theme="white"] .hero-footnote{color:#786c77}
+body[data-theme="white"] .feature-card,body[data-theme="white"] .update-card{background:#ffffffd9;border-color:#eadde5}
+body[data-theme="white"] .feature-card p,body[data-theme="white"] .update-card p{color:#786c77}
+body[data-theme="white"] .section,body[data-theme="white"] .footer{border-color:#eadde5}
+body[data-theme="white"] .footer{color:#786c77}
+body[data-theme="white"] .settings-panel{background:#fff;color:#251a23;border-color:#eadde5}
+body[data-theme="white"] .settings-panel h3{color:#251a23}
+body[data-theme="white"] .setting-group label{color:#665966}
+body[data-theme="white"] .setting-group select{background:#faf5f8;color:#251a23;border-color:#e5d5df}
+body[data-theme="white"] .settings-trigger{background:#fff;color:#c32f58;border-color:#eadde5}
+body[data-theme="white"] .download-panel{background:linear-gradient(120deg,#f8dce6,#f9edf3);border-color:#edc3d2}
+body[data-theme="white"] .download-panel h2{color:#2b1c27}
+body[data-theme="white"] .download-panel p{color:#6d5968}
+body[data-theme="white"] .download-panel::after{color:#c32f580c}
+body[data-theme="white"] .eyebrow{color:#a72d50}
+body[data-theme="white"] .sidebar-note p{color:#786c77}
+body[data-theme="white"] .mobile-header{background:rgba(255,250,253,.95);border-color:#eadde5}
+body[data-theme="white"] .mobile-brand{color:#281b25}
+body[data-theme="white"] .menu-toggle{color:#a9274c;background:#f3e7ed}
+body[data-theme="white"] .post-body{color:#665966}
+body[data-theme="white"] .modal-box{background:#fff;border-color:#eadde5}
+body[data-theme="white"] .modal-top h2,body[data-theme="white"] .success-view h2{color:#281b25}
+body[data-theme="white"] .modal-description{color:#786c77}
+body[data-theme="white"] .code-cell{background:#faf5f8;color:#251a23;border-color:#e5d5df}
+body[data-theme="white"] .code-preview{background:#faf5f8;border-color:#eadde5}
+body[data-theme="white"] .preview-char{background:#f7e8ef;color:#a72d50}
+body[data-theme="white"] .downloads-box{background:#fff5f8}
+body[data-theme="white"] .downloads-heading h3{color:#281b25}
+body[data-theme="white"] .downloads-empty strong{color:#553d4c}
+body[data-theme="white"] .success-view>p{color:#786c77}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+ :root{--sidebar:215px}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{padding-left:7%;padding-right:7%}
+}
+@media(max-width:760px){
+ :root{--sidebar:0px}
+ .sidebar{
+  width:270px;transform:translateX(-100%);transition:transform .3s;
+  box-shadow:20px 0 60px rgba(0,0,0,.4);
+ }
+ .sidebar.open{transform:translateX(0)}
+ .mobile-header{
+  display:flex;height:67px;align-items:center;justify-content:space-between;
+  padding:0 20px;background:rgba(16,12,19,.85);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15;
+  backdrop-filter:blur(18px);
+ }
+ .mobile-brand{font-family:"Space Grotesk";font-weight:800;letter-spacing:1px}
+ .menu-toggle{
+  width:40px;height:40px;border:1px solid var(--line);
+  border-radius:11px;background:rgba(255,255,255,.06);color:white;font-size:20px;
+ }
+ .topbar{display:none}
+ .hero{min-height:82vh;padding:65px 7%}
+ .hero h1{letter-spacing:-2.5px;line-height:1.04}
+ .section{padding:78px 7%}
+ .feature-grid,.gallery-grid{grid-template-columns:1fr}
+ .gallery-card{min-height:185px}
+ .download-panel{padding:42px 25px}
+ .footer{padding:25px 7%}
+ .update-card{flex-direction:column;gap:12px}
+ .version{align-self:flex-start}
+}
+@media(max-width:480px){
+ .eyebrow{font-size:8px;letter-spacing:1.4px;padding:8px 11px;margin-bottom:25px}
+ .hero h1{font-size:clamp(39px,11vw,52px);letter-spacing:-2px;line-height:1.05}
+ .hero-description{font-size:13px}
+ .hero-actions{flex-direction:column;align-items:stretch}
+ .hero-actions .btn{width:100%}
+ .section-title{font-size:32px}
+ .feature-card{padding:23px}
+ .download-panel h2{font-size:31px}
+ .settings-trigger{right:15px;bottom:15px}
+ .settings-panel{right:15px;bottom:70px}
+ .modal{padding:12px}
+ .modal-box{padding:23px 17px}
+ .code-entry{gap:4px}
+ .code-group{gap:3px}
+ .code-cell{width:clamp(24px,7.2vw,34px);height:43px;font-size:15px;border-radius:7px}
+ .code-separator{font-size:15px}
+ .preview-char{width:23px;height:28px;font-size:10px}
+ .preview-code{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+.release-list{display:grid;gap:10px;margin-top:14px}
+.release-card{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line,#ffffff20);border-radius:12px;background:rgba(255,255,255,.035);text-align:left}
+.release-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:rgba(240,138,168,.12);font-size:23px}
+.release-info{flex:1;min-width:0}.release-info strong{display:block;color:var(--text,#fff);font-size:12px}.release-info p{margin-top:5px;color:var(--muted,#a99ca9);font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.release-download{border:0;border-radius:8px;padding:10px 12px;background:#e84b75;color:white;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.release-download:disabled{opacity:.5;cursor:not-allowed}
+
+
+/* SUPPORT TICKETS + DOWNLOAD POLISH */
+.dashboard-link{display:flex;align-items:center;justify-content:center;gap:9px;margin:18px 4px 0;padding:13px 15px;border:1px solid rgba(240,138,168,.3);border-radius:12px;background:linear-gradient(110deg,rgba(237,65,103,.18),rgba(255,255,255,.035));color:#ffd3df;font-size:11px;font-weight:900;letter-spacing:1.2px;transition:.2s}
+.dashboard-link span{font-size:16px;color:#ff9db5}.dashboard-link:hover{transform:translateY(-2px);background:rgba(237,65,103,.25);border-color:rgba(240,138,168,.55)}
+.footer-dashboard{font-size:10px;opacity:.65;letter-spacing:1px}
+.ticket-panel{display:flex;align-items:center;gap:20px;padding:26px;border:1px solid rgba(240,138,168,.22);border-radius:20px;background:linear-gradient(120deg,rgba(237,65,103,.12),rgba(255,255,255,.025));box-shadow:0 18px 55px rgba(0,0,0,.16)}
+.ticket-panel-icon{width:55px;height:55px;flex:0 0 55px;display:grid;place-items:center;border-radius:17px;background:rgba(237,65,103,.16);border:1px solid rgba(240,138,168,.2);font-size:25px;color:#ffadc1}
+.ticket-panel-copy{flex:1;min-width:0}.ticket-panel-copy h3{font:700 17px "Space Grotesk";margin-bottom:7px}.ticket-panel-copy p{font-size:12px;color:var(--muted);line-height:1.7}
+.ticket-modal-box{width:min(560px,100%)}.ticket-form{display:grid;gap:13px}.ticket-form label{display:grid;gap:7px;color:#d8c8d4;font-size:9px;font-weight:900;letter-spacing:1.2px}.ticket-form input,.ticket-form textarea,.ticket-form select{width:100%;padding:12px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.2);color:white;outline:none;font:12px "DM Sans",sans-serif;letter-spacing:0}.ticket-form textarea{min-height:110px;resize:vertical}.ticket-form input:focus,.ticket-form textarea:focus,.ticket-form select:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(240,138,168,.09)}.ticket-form select option{background:#211923;color:white}.ticket-form .btn{width:100%}.ticket-created{text-align:center;padding:12px 0 4px}.ticket-created p{color:var(--muted);font-size:12px;margin:10px 0}.ticket-created>strong{display:inline-block;padding:12px 18px;border-radius:10px;background:rgba(237,65,103,.13);border:1px solid rgba(240,138,168,.3);color:#ffc0d0;font:800 17px "Space Grotesk";letter-spacing:1px}
+.release-card{align-items:flex-start;padding:17px;border-radius:15px;background:linear-gradient(140deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-color:rgba(240,138,168,.14);transition:.22s}.release-card:hover{transform:translateY(-2px);border-color:rgba(240,138,168,.38);box-shadow:0 12px 30px #0003}.release-icon{width:50px;height:50px;flex-basis:50px;border-radius:15px;font-size:25px}.release-info strong{font-size:13px}.release-info p{font-size:11px}.release-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.release-meta span{padding:5px 8px;border:1px solid rgba(255,255,255,.08);border-radius:7px;background:rgba(255,255,255,.035);color:#cdbbc9;font-size:9px}.release-progress{display:none;margin-top:12px}.release-progress.active{display:block}.release-progress-track{height:8px;border-radius:20px;background:rgba(0,0,0,.35);overflow:hidden;border:1px solid rgba(255,255,255,.07)}.release-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#d92f59,#ff9db5);border-radius:20px;transition:width .12s}.release-progress-label{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:#bdaeba;font-size:9px;font-weight:700}.release-download{padding:12px 15px;font-size:10px;box-shadow:0 6px 18px rgba(237,65,103,.2)}.release-download:disabled{opacity:.7}
+@media(max-width:700px){.ticket-panel{align-items:flex-start;flex-wrap:wrap;padding:20px}.ticket-panel-copy{flex-basis:calc(100% - 80px)}.ticket-panel>.btn{width:100%}.release-card{flex-wrap:wrap}.release-download{margin-left:63px}.dashboard-link{margin-top:12px}}
+
+/* FVREVER VISUAL REFINEMENT */
+:root{--pink:#f28eac;--red:#ed4167;--card-bg:linear-gradient(145deg,rgba(43,29,43,.88),rgba(20,16,24,.82))}
+.section{scroll-margin-top:26px}
+.section-heading{max-width:760px}
+.section-title{ text-wrap:balance }
+.feature-card,.gallery-card,.update-card,.download-panel{backdrop-filter:blur(14px)}
+.feature-card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,180,200,.38),transparent);opacity:.7}
+.ticket-section{overflow:hidden;isolation:isolate}
+.ticket-section::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-190px;top:5%;border-radius:50%;background:rgba(229,54,100,.09);filter:blur(100px);pointer-events:none}
+.ticket-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.ticket-heading .section-heading{margin:0}
+.ticket-heading-note{max-width:210px;color:#a99ca9;font-size:10px;line-height:1.7;text-align:right}
+.ticket-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;padding:30px;border:1px solid rgba(240,138,168,.24);border-radius:24px;background:linear-gradient(115deg,rgba(111,34,61,.30),rgba(36,25,39,.83) 48%,rgba(22,17,27,.88));box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.ticket-panel::after{content:"";position:absolute;right:13%;top:-100px;width:240px;height:240px;border:1px solid rgba(255,255,255,.055);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.018),0 0 0 58px rgba(255,255,255,.012);pointer-events:none}
+.ticket-panel-icon{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,rgba(255,127,162,.22),rgba(237,65,103,.09));border:1px solid rgba(255,174,196,.28);color:#ffc1d2;font-size:28px;box-shadow:0 12px 32px rgba(237,65,103,.16)}
+.ticket-panel-copy{position:relative;z-index:1;min-width:0}.ticket-panel-copy h3{font:700 21px "Space Grotesk";letter-spacing:-.5px;margin-bottom:8px}.ticket-panel-copy p{max-width:510px;color:#bcaebb;font-size:12px;line-height:1.8}
+.ticket-panel-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ticket-panel-meta span{padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);color:#d4c5d2;font-size:9px;font-weight:700;letter-spacing:.3px}
+.ticket-panel>.btn{z-index:1;white-space:nowrap;min-width:190px}
+.ticket-modal-box{width:min(590px,100%);border:1px solid rgba(255,160,188,.2);background:linear-gradient(145deg,#281d2a,#17121c);box-shadow:0 30px 100px #000b}
+.ticket-modal-box .modal-top h2{font-family:"Space Grotesk";letter-spacing:-.5px}
+.ticket-modal-box .modal-description{color:#b9aab8;line-height:1.8}
+.ticket-form{gap:15px}.ticket-form label{font-size:9px;letter-spacing:1.3px;color:#e2d2df}
+.ticket-form input,.ticket-form textarea,.ticket-form select{padding:13px 14px;border-radius:12px;border-color:rgba(255,255,255,.1);background:rgba(8,6,11,.42);transition:border-color .2s,box-shadow .2s,background .2s}
+.ticket-form input:focus,.ticket-form textarea:focus,.ticket-form select:focus{background:rgba(8,6,11,.62);border-color:#f08aa8;box-shadow:0 0 0 4px rgba(240,138,168,.09)}
+.ticket-form textarea{min-height:135px;line-height:1.6}
+.ticket-form .btn{margin-top:3px;min-height:52px}
+.ticket-created>strong{font-size:18px;letter-spacing:1.5px}
+@media(max-width:900px){.ticket-panel{grid-template-columns:auto minmax(0,1fr)}.ticket-panel>.btn{grid-column:1/-1;width:100%}.ticket-heading{align-items:flex-start;flex-direction:column}.ticket-heading-note{text-align:left;max-width:460px}}
+@media(max-width:700px){.ticket-panel{grid-template-columns:1fr;padding:22px;gap:15px}.ticket-panel-icon{width:56px;height:56px}.ticket-panel-copy h3{font-size:18px}.ticket-panel>.btn{grid-column:auto;min-width:0}.ticket-heading-note{display:none}}
+
+
+
+/* MOTION SYSTEM — smooth, restrained, and GPU-friendly */
+:root{--scroll-progress:0%}
+body::before{content:"";position:fixed;z-index:100;top:0;left:0;width:var(--scroll-progress);height:2px;background:linear-gradient(90deg,#c92b55,#ff9fba);box-shadow:0 0 12px rgba(240,138,168,.55);pointer-events:none;transition:width .08s linear}
+.background-glow{animation:ambientDrift 18s ease-in-out infinite alternate;will-change:transform,opacity}
+.hero::before{content:"";position:absolute;z-index:-1;width:min(58vw,650px);height:min(58vw,650px);right:-12%;top:8%;border-radius:50%;background:radial-gradient(circle,rgba(237,65,103,.13),rgba(237,65,103,0) 68%);filter:blur(28px);pointer-events:none;animation:heroBreath 9s ease-in-out infinite alternate}
+.brand-mark{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06);box-shadow:0 10px 32px rgba(237,65,103,.4)}
+.feature-card,.gallery-card,.update-card,.ticket-panel,.download-panel{transform:translateZ(0)}
+.feature-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.055) 48%,transparent 72%);transform:translateX(-120%);transition:transform .75s ease;pointer-events:none}
+.feature-card:hover::after{transform:translateX(120%)}
+.feature-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.feature-card:hover .feature-icon{transform:translateY(-4px) rotate(-5deg);box-shadow:0 9px 24px rgba(237,65,103,.18)}
+.btn::after{content:"";position:absolute;inset:-1px;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.22) 48%,transparent 70%);transform:translateX(-130%);transition:transform .65s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(130%)}
+.nav-link,.settings-trigger,.release-download,.close-modal{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s}
+.release-download:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 9px 24px rgba(237,65,103,.32)}
+.gallery-card>img{will-change:transform}
+.download-panel{isolation:isolate}
+.download-panel::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.035) 50%,transparent 75%);transform:translateX(-100%);animation:panelSheen 11s ease-in-out infinite;pointer-events:none}
+.modal.show .modal-box{animation:modalIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ambientDrift{from{transform:translate3d(-2%,0,0) scale(.96);opacity:.72}to{transform:translate3d(3%,5%,0) scale(1.08);opacity:1}}
+@keyframes heroBreath{from{transform:scale(.92);opacity:.55}to{transform:scale(1.08);opacity:1}}
+@keyframes panelSheen{0%,72%,100%{transform:translateX(-100%)}88%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){
+ body::before{display:none}
+ .background-glow,.hero::before,.download-panel::before{animation:none!important}
+ .reveal{opacity:1;filter:none;transform:none;transition:none;will-change:auto}
+ .feature-card::after,.btn::after{display:none}
+}
+
+
+/* FVREVER SIGNATURE EXPERIENCE — refined glass, depth & motion */
+:root{
+ --ease-out:cubic-bezier(.16,1,.3,1);
+ --glass:rgba(29,20,32,.58);
+ --glass-border:rgba(255,255,255,.105);
+ --pointer-x:50%;
+ --pointer-y:30%;
+}
+html{scroll-behavior:smooth;scroll-padding-top:42px}
+body{
+ text-rendering:optimizeLegibility;
+ -webkit-font-smoothing:antialiased;
+}
+body::after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ opacity:.7;
+ background:
+  radial-gradient(540px circle at var(--pointer-x) var(--pointer-y),rgba(239,91,132,.075),transparent 68%),
+  linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);
+ background-size:auto,54px 54px,54px 54px;
+ mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#100d13}
+::-webkit-scrollbar-thumb{background:linear-gradient(#a82d53,#ed789a);border:3px solid #100d13;border-radius:20px}
+::selection{background:#f08aa8;color:#190e15}
+.background video{transform:scale(1.025);will-change:transform}
+.background-glow{
+ width:clamp(360px,48vw,720px);height:clamp(360px,48vw,720px);
+ background:radial-gradient(circle,rgba(226,54,100,.18),rgba(125,49,111,.07) 42%,transparent 70%);
+}
+.sidebar{
+ background:linear-gradient(180deg,rgba(19,13,22,.94),rgba(15,11,18,.88));
+ box-shadow:18px 0 70px rgba(0,0,0,.12);
+}
+.brand{padding-bottom:36px}
+.brand-mark{
+ position:relative;isolation:isolate;
+ background:linear-gradient(145deg,#ff9ab5 0%,#ed4167 54%,#9e2453 100%);
+ box-shadow:0 8px 28px rgba(237,65,103,.32),inset 0 1px rgba(255,255,255,.42);
+}
+.brand-mark::after{
+ content:"";position:absolute;inset:-5px;border-radius:17px;
+ border:1px solid rgba(255,151,180,.22);animation:brandHalo 3.4s ease-in-out infinite;
+}
+.nav-link{overflow:hidden}
+.nav-link::after{
+ content:"";position:absolute;inset:0;opacity:0;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.045),transparent);
+ transform:translateX(-100%);transition:transform .55s var(--ease-out),opacity .25s;
+}
+.nav-link:hover::after{opacity:1;transform:translateX(100%)}
+.nav-link.active{box-shadow:inset 0 0 24px rgba(237,65,103,.045)}
+.main{position:relative}
+.topbar{position:sticky;top:0;z-index:12}
+.hero{
+ min-height:min(900px,calc(100svh - 76px));
+ overflow:hidden;
+}
+.hero::after{
+ content:"";position:absolute;z-index:-1;right:5%;top:50%;
+ width:min(42vw,520px);aspect-ratio:1;border-radius:50%;
+ border:1px solid rgba(255,185,205,.075);
+ box-shadow:0 0 0 34px rgba(255,255,255,.012),0 0 0 82px rgba(255,255,255,.009),inset 0 0 90px rgba(237,65,103,.045);
+ transform:translateY(-50%);pointer-events:none;
+ animation:orbitBreath 10s ease-in-out infinite alternate;
+}
+.hero-content{max-width:850px}
+.eyebrow{
+ backdrop-filter:blur(16px);
+ box-shadow:0 8px 35px rgba(237,65,103,.08),inset 0 1px rgba(255,255,255,.08);
+}
+.eyebrow span:first-child{animation:statusPulse 2.2s ease-in-out infinite}
+.hero h1{
+ text-shadow:0 12px 60px rgba(0,0,0,.12);
+}
+.hero h1 span{
+ background-size:200% 100%;
+ animation:titleFlow 7s ease-in-out infinite;
+}
+.hero-description{max-width:550px}
+.hero-footnote{display:flex;align-items:center;gap:11px}
+.hero-footnote::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,var(--pink),transparent)}
+.btn{isolation:isolate;will-change:transform}
+.btn-primary{box-shadow:0 10px 34px rgba(225,48,91,.27),inset 0 1px rgba(255,255,255,.24)}
+.btn-primary:active,.btn-secondary:active{transform:translateY(0) scale(.985)}
+.section{overflow:clip}
+.section-heading{position:relative}
+.section-kicker{width:fit-content}
+.section-title{max-width:800px}
+.feature-grid{perspective:1000px}
+.feature-card{
+ border-color:rgba(255,255,255,.085);
+ background:linear-gradient(145deg,rgba(43,31,46,.78),rgba(19,15,23,.72));
+ box-shadow:0 12px 35px rgba(0,0,0,.08),inset 0 1px rgba(255,255,255,.035);
+ transition:transform .55s var(--ease-out),border-color .35s,box-shadow .4s,background .4s;
+}
+.feature-card:hover{
+ transform:translateY(-9px) scale(1.012);
+ border-color:rgba(255,157,185,.4);
+ box-shadow:0 25px 60px rgba(0,0,0,.25),0 0 35px rgba(237,65,103,.075),inset 0 1px rgba(255,255,255,.08);
+}
+.feature-icon{
+ background:linear-gradient(145deg,rgba(237,65,103,.19),rgba(237,65,103,.055));
+ box-shadow:inset 0 1px rgba(255,255,255,.08);
+}
+.gallery-card{
+ box-shadow:0 15px 45px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.06);
+}
+.gallery-card::before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 34%);
+ opacity:.6;
+}
+.update-card{
+ background:linear-gradient(120deg,rgba(38,28,40,.84),rgba(22,17,26,.78));
+ box-shadow:0 12px 32px rgba(0,0,0,.08);
+}
+.post-read{transition:color .2s,letter-spacing .2s}
+.post-read:hover{color:#ffd0dc;letter-spacing:.4px}
+.ticket-panel{
+ box-shadow:0 25px 75px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.055);
+}
+.download-panel{
+ box-shadow:0 30px 90px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);
+}
+.download-panel::after{
+ background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,0));
+ background-clip:text;-webkit-background-clip:text;
+}
+.footer{backdrop-filter:blur(12px)}
+.modal{overscroll-behavior:contain}
+.modal-box,.settings-panel{
+ background:linear-gradient(145deg,rgba(43,30,46,.97),rgba(24,18,29,.98));
+ backdrop-filter:blur(26px);
+ border-color:rgba(255,174,196,.16);
+}
+.settings-trigger{
+ box-shadow:0 12px 35px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);
+}
+.settings-trigger:hover{box-shadow:0 14px 38px rgba(237,65,103,.18)}
+.release-card{backdrop-filter:blur(12px)}
+.reveal{transition-duration:.85s}
+.reveal.visible{transition-delay:var(--reveal-delay,0ms)}
+@keyframes brandHalo{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.85;transform:scale(1.08)}}
+@keyframes statusPulse{0%,100%{box-shadow:0 0 7px var(--pink);opacity:1}50%{box-shadow:0 0 17px var(--pink);opacity:.65}}
+@keyframes titleFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes orbitBreath{from{opacity:.38;scale:.96}to{opacity:.8;scale:1.045}}
+@media(min-width:761px){
+ .hero-content{animation:heroEntrance 1s var(--ease-out) both}
+ .hero::after{right:3%}
+}
+@keyframes heroEntrance{from{opacity:0;transform:translate3d(0,28px,0);filter:blur(8px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@media(max-width:760px){
+ body::after{background-size:auto,38px 38px,38px 38px}
+ .hero{min-height:82svh}
+ .hero::after{width:78vw;right:-28%;top:56%;opacity:.45}
+ .sidebar{background:rgba(17,12,20,.97);backdrop-filter:blur(28px)}
+ .section{overflow:hidden}
+}
+@media(hover:none),(pointer:coarse){
+ body::after{background:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:42px 42px}
+ .feature-card:hover,.gallery-card:hover,.update-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-mark::after,.eyebrow span:first-child,.hero h1 span,.hero::after{animation:none!important}
+}
+
+
+/* BACKGROUND VIDEO LAYER FIX */
+html,body{min-height:100%;background-color:#100d13}
+body{isolation:isolate;background:transparent}
+.background{position:fixed!important;inset:0!important;z-index:-1!important;display:block!important;visibility:visible!important}
+.background video{display:block!important;visibility:visible!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.background-glow{z-index:-1!important;pointer-events:none}
+main.main,.main{position:relative;z-index:1}
+.sidebar,.mobile-header{z-index:30}
+</style>
+  <meta name="google-site-verification" content="qldcoawprNTbTL4zfd0WyT2LM3HirKgin1mtEFwgUcc" />
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="FVREVER Client">
+  <meta property="og:site_name" content="FVREVER Client">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FVREVER Client — Minecraft Launcher">
+  <meta property="og:description" content="Your Minecraft experience, redesigned. Manage instances, mods, accounts and settings in one place.">
+  <meta property="og:url" content="https://fvreverclient.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FVREVER Client — Minecraft Launcher">
+  <meta name="twitter:description" content="Your Minecraft experience, redesigned.">
+  <link rel="canonical" href="https://fvreverclient.vercel.app/">
 </head>
 
-<body>
-  <main class="login">
-    <div class="logo">F</div>
+<body data-theme="pink">
 
-    <div class="eyebrow">FVREVER CLIENT</div>
-    <h1>ADMIN DASHBOARD</h1>
+<div class="background">
+ <video autoplay muted loop playsinline>
+  <source src="/videos/cherry.mp4" type="video/mp4">
+ </video>
+</div>
+<div class="background-glow"></div>
 
-    <p class="subtitle">
-      Welcome back. Sign in to access your administration panel.
-    </p>
+<header class="mobile-header">
+ <div class="mobile-brand">FVREVER CLIENT</div>
+ <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+</header>
 
-    <form id="loginForm">
-      <label for="username">USERNAME</label>
-      <input
-        id="username"
-        name="username"
-        type="text"
-        placeholder="Enter your username"
-        autocomplete="username"
-        maxlength="100"
-        required
-      >
+<aside class="sidebar" id="sidebar">
+ <a href="#home" class="brand">
+  <div class="brand-mark">F</div>
+  <div><div class="brand-name">FVREVER</div><div class="brand-sub">MINECRAFT CLIENT</div></div>
+ </a>
 
-      <label for="password">PASSWORD</label>
-      <input
-        id="password"
-        name="password"
-        type="password"
-        placeholder="Enter your password"
-        autocomplete="current-password"
-        maxlength="1024"
-        required
-      >
+ <div class="nav-label" data-i18n="navigation">NAVIGATION</div>
+ <nav class="nav">
+  <a href="#home" class="nav-link active">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+   <span data-i18n="home">Home</span>
+  </a>
+  <a href="#features" class="nav-link">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+   <span data-i18n="features">Features</span>
+  </a>
+  <a href="#gallery" class="nav-link">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+   <span data-i18n="gallery">Gallery</span>
+  </a>
+  <a href="#changelog" class="nav-link">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+   <span data-i18n="changelog">Changelog</span>
+  </a>
+  <a href="#download" class="nav-link download-nav">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
+   <span data-i18n="download">Download</span>
+  </a>
+  <a href="#tickets" class="nav-link">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5A2.5 2.5 0 0 1 4 13z"/><path d="M8 8h8M8 11.5h5"/></svg>
+   <span>Support tickets</span>
+  </a>
+ </nav>
 
-      <button id="submitButton" type="submit">
-        ACCESS DASHBOARD →
-      </button>
+ <div class="sidebar-bottom">
+  <div class="sidebar-note">
+   <strong data-i18n="sidebarTitle">Made for your game.</strong>
+   <p data-i18n="sidebarDescription">Your Minecraft PvP experience, with everything organized in one place.</p>
+  </div>
+  <a class="dashboard-link" href="/dashboard.html"><span>⌘</span> DASHBOARD</a><div class="sidebar-footer">FVREVER CLIENT · 2026</div>
+ </div>
+</aside>
 
-      <div id="message" role="status" aria-live="polite"></div>
-    </form>
+<main class="main">
+ <div class="topbar">
+  <div class="top-status"><span class="status-dot"></span><span data-i18n="topStatus">YOUR NEXT GAME STARTS HERE</span></div>
+ </div>
 
-    <a class="back" href="/">← BACK TO FVREVER WEBSITE</a>
+ <section class="hero" id="home">
+  <div class="hero-content">
+   <div class="eyebrow"><span></span><span data-i18n="heroEyebrow">THE MINECRAFT PvP EXPERIENCE</span></div>
+   <h1 data-i18n-html="heroTitle">ENTER THE<span>FVREVER CLIENT</span></h1>
+   <p class="hero-description" data-i18n="heroDescription">Everything you need for your Minecraft experience. Manage your instances, mods, accounts and settings in one place. Make it yours. Play your way.</p>
+   <div class="hero-actions">
+    <a href="#download" class="btn btn-primary">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
+     <span data-i18n="downloadFvrever">DOWNLOAD FVREVER</span>
+    </a>
+    <a href="#features" class="btn btn-secondary"><span data-i18n="exploreFeatures">EXPLORE FEATURES</span>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+   </div>
+   <div class="hero-footnote" data-i18n="heroFootnote">A CLIENT THAT FEELS LIKE YOURS.</div>
+  </div>
+ </section>
 
-    <div class="footer">
-      FVREVER CLIENT · PRIVATE ACCESS
+ <section class="section" id="features">
+  <div class="section-heading reveal">
+   <div class="section-kicker" data-i18n="featuresKicker">WHAT'S INSIDE</div>
+   <h2 class="section-title" data-i18n="featuresTitle">Made for your way to play.</h2>
+   <p class="section-description" data-i18n="featuresDescription">Your Minecraft setup, organized and ready. Discover the tools that make FVREVER Client your own.</p>
+  </div>
+  <div class="feature-grid" id="featureGrid">
+   <article class="feature-card reveal"><div class="feature-icon">▦</div><h3>Independent Instances</h3><p>Create, duplicate, rename and customize separate Minecraft instances.</p></article>
+   <article class="feature-card reveal"><div class="feature-icon">⚒</div><h3>Mod Manager</h3><p>Import, find, enable, disable and manage your mods with ease.</p></article>
+   <article class="feature-card reveal"><div class="feature-icon">♙</div><h3>Accounts & Skins</h3><p>Keep your accounts organized and personalize your Minecraft identity.</p></article>
+   <article class="feature-card reveal"><div class="feature-icon">⌁</div><h3>Performance Settings</h3><p>Configure Java, memory allocation and FPS-related settings.</p></article>
+   <article class="feature-card reveal"><div class="feature-icon">✧</div><h3>Your Own Profiles</h3><p>Customize your launcher experience with settings and personal preferences.</p></article>
+   <article class="feature-card reveal"><div class="feature-icon">⌁</div><h3>Game Statistics</h3><p>Keep track of your playtime, sessions and activity across instances.</p></article>
+  </div>
+ </section>
+
+ <section class="section" id="gallery">
+  <div class="section-heading reveal">
+   <div class="section-kicker" data-i18n="galleryKicker">TAKE A LOOK</div>
+   <h2 class="section-title" data-i18n="galleryTitle">Inside FVREVER.</h2>
+   <p class="section-description" data-i18n="galleryDescription">A closer look at the launcher and the experience around it. Screenshots can be added here as the gallery grows.</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+   <div class="gallery-card reveal"><div class="gallery-placeholder"><span>01 / LAUNCHER</span><h3>Your Minecraft Hub</h3><p>Launcher interface preview coming soon.</p></div></div>
+   <div class="gallery-card reveal"><div class="gallery-placeholder"><span>02 / CUSTOMIZATION</span><h3>Make It Yours</h3><p>Explore your personalized setup.</p></div></div>
+   <div class="gallery-card reveal"><div class="gallery-placeholder"><span>03 / MODS</span><h3>Your Mod Collection</h3><p>Keep your mods organized.</p></div></div>
+   <div class="gallery-card reveal"><div class="gallery-placeholder"><span>04 / SETTINGS</span><h3>Your Perfect Setup</h3><p>Configure your game your way.</p></div></div>
+  </div>
+ </section>
+
+ <section class="section" id="changelog">
+  <div class="section-heading reveal">
+   <div class="section-kicker" data-i18n="updatesKicker">WHAT'S NEW</div>
+   <h2 class="section-title" data-i18n="updatesTitle">Changelog.</h2>
+   <p class="section-description" data-i18n="updatesDescription">Follow the latest updates and improvements to FVREVER Client.</p>
+  </div>
+  <div class="update-list" id="postsList"><div class="post-empty" data-i18n="postsLoading">Loading publications...</div></div>
+ </section>
+
+ <section class="section ticket-section" id="tickets">
+  <div class="ticket-heading">
+   <div class="section-heading">
+    <div class="section-kicker" data-i18n="ticketsKicker">FVREVER SUPPORT CENTER</div>
+    <h2 class="section-title" data-i18n="ticketsTitle">We’re here to help.</h2>
+    <p class="section-description" data-i18n="ticketsDescription">Having an issue with FVREVER Client? Tell us what’s happening and our team will follow up.</p>
+   </div>
+   <p class="ticket-heading-note" data-i18n="ticketsNote">Direct support, clear follow-up, and a unique code to identify your request.</p>
+  </div>
+  <div class="ticket-panel">
+   <div class="ticket-panel-icon">✉</div>
+   <div class="ticket-panel-copy">
+    <h3 data-i18n="ticketsCardTitle">Let’s talk. We’re here for you.</h3>
+    <p data-i18n="ticketsCardDescription">Open a support request and describe the issue. You’ll receive a reference code for your case.</p>
+    <div class="ticket-panel-meta"><span>◈ <span data-i18n="ticketsMetaTeam">FVREVER team support</span></span><span>✓ <span data-i18n="ticketsMetaCode">Tracking code</span></span><span>⌁ <span data-i18n="ticketsMetaReply">Personalized response</span></span></div>
+   </div>
+   <button class="btn btn-primary" id="openTicket"><span data-i18n="ticketsCreate">CREATE TICKET</span> <span>↗</span></button>
+  </div>
+ </section>
+
+ <section class="section download-section" id="download">
+  <div class="download-panel reveal">
+   <div class="download-panel-content">
+    <div class="section-kicker" data-i18n="downloadKicker">READY TO JOIN?</div>
+    <h2 data-i18n="downloadTitle">Your next Minecraft experience starts with FVREVER.</h2>
+    <p data-i18n="downloadDescription">Get access to FVREVER Client. Enter your gift code to continue to the download process.</p>
+    <button class="btn btn-primary" id="openDownload">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
+     <span data-i18n="downloadButton">DOWNLOAD FVREVER CLIENT</span>
+    </button>
+   </div>
+  </div>
+ </section>
+
+ <footer class="footer">
+  <span>© 2026 FVREVER CLIENT. All rights reserved.</span>
+  <span>MADE FOR MINECRAFT PvP.</span>
+  <a class="footer-dashboard" href="/dashboard.html">ADMIN DASHBOARD</a>
+ </footer>
+</main>
+
+<button class="settings-trigger" id="settingsTrigger" aria-label="Settings" title="Settings">⚙</button>
+
+<div class="settings-panel" id="settingsPanel">
+ <h3 data-i18n="settingsTitle">Preferences</h3>
+ <div class="setting-group">
+  <label data-i18n="languageLabel">LANGUAGE</label>
+  <select id="languageSelect">
+   <option value="en">English</option><option value="es">Español</option>
+   <option value="fr">Français</option><option value="pt">Português</option>
+  </select>
+ </div>
+ <div class="setting-group">
+  <label data-i18n="themeLabel">THEME</label>
+  <select id="themeSelect">
+   <option value="pink">OLED Pink (Default)</option><option value="white">White</option>
+  </select>
+ </div>
+ <p class="settings-note" data-i18n="settingsNote">Your preferences are saved automatically on this device.</p>
+</div>
+
+<!-- SUPPORT TICKET MODAL -->
+<div class="modal" id="ticketModal">
+ <div class="modal-box ticket-modal-box">
+  <div class="modal-top"><h2 data-i18n="ticketModalTitle">Create a support ticket</h2><button class="close-modal" id="closeTicket" data-i18n-aria="ticketClose" aria-label="Close">×</button></div>
+  <p class="modal-description" data-i18n="ticketModalDescription">Describe your issue in as much detail as possible. We’ll send it to the FVREVER support team.</p>
+  <form id="ticketForm" class="ticket-form">
+   <label><span data-i18n="ticketName">YOUR NAME</span><input name="name" maxlength="70" required data-i18n-placeholder="ticketNamePlaceholder" placeholder="Your name"></label>
+   <label><span data-i18n="ticketEmail">EMAIL ADDRESS</span><input name="email" type="email" maxlength="160" required data-i18n-placeholder="ticketEmailPlaceholder" placeholder="you@example.com"></label>
+   <label><span data-i18n="ticketCategory">CATEGORY</span><select name="category" required><option value="" data-i18n="ticketChoose">Choose a category</option><option value="Launcher issue" data-i18n="ticketLauncher">Launcher issue</option><option value="Installation" data-i18n="ticketInstall">Installation</option><option value="Account / Gift Key" data-i18n="ticketAccount">Account / Gift Key</option><option value="Bug report" data-i18n="ticketBug">Bug report</option><option value="Other" data-i18n="ticketOther">Other</option></select></label>
+   <label><span data-i18n="ticketSubject">SUBJECT</span><input name="subject" maxlength="120" required data-i18n-placeholder="ticketSubjectPlaceholder" placeholder="A short summary"></label>
+   <label><span data-i18n="ticketMessageLabel">MESSAGE</span><textarea name="message" maxlength="4000" required data-i18n-placeholder="ticketMessagePlaceholder" placeholder="Tell us what happened..."></textarea></label>
+   <button class="btn btn-primary" id="submitTicket" data-i18n="ticketSend" type="submit">SEND TICKET</button>
+   <div class="modal-message" id="ticketMessage" aria-live="polite"></div>
+   <div class="modal-message" id="ticketCooldown" aria-live="polite" style="display:none"></div>
+  </form>
+  <div class="ticket-created hidden" id="ticketCreated"><div class="success-icon">✓</div><h2 data-i18n="ticketReceived">Ticket received!</h2><p data-i18n="ticketReceivedDescription">Keep this reference code so you can identify your request.</p><strong id="ticketCode"></strong></div>
+ </div>
+</div>
+
+<!-- GIFT CODE MODAL -->
+
+<div class="modal" id="downloadModal">
+ <div class="modal-box">
+  <div class="modal-top">
+   <h2 id="modalTitle">Unlock your download</h2>
+   <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+  </div>
+
+  <div class="redeem-form" id="redeemForm">
+   <p class="modal-description" id="modalDescription">Enter your FVREVER gift code to continue.</p>
+
+   <div class="code-label">
+    <span>YOUR GIFT CODE</span>
+    <small>11 CHARACTERS</small>
+   </div>
+
+   <div class="code-entry" id="codeEntry">
+    <div class="code-group">
+     <input class="code-cell" value="F" readonly tabindex="-1" aria-label="F">
+     <input class="code-cell" value="V" readonly tabindex="-1" aria-label="V">
+     <input class="code-cell" value="R" readonly tabindex="-1" aria-label="R">
     </div>
-  </main>
+    <span class="code-separator">-</span>
+    <div class="code-group">
+     <input class="code-cell gift-char" maxlength="1" autocomplete="off" aria-label="Code character 1">
+     <input class="code-cell gift-char" maxlength="1" autocomplete="off" aria-label="Code character 2">
+     <input class="code-cell gift-char" maxlength="1" autocomplete="off" aria-label="Code character 3">
+     <input class="code-cell gift-char" maxlength="1" autocomplete="off" aria-label="Code character 4">
+    </div>
+    <span class="code-separator">-</span>
+    <div class="code-group">
+     <input class="code-cell gift-char" maxlength="1" autocomplete="off" aria-label="Code character 5">
+     <input class="code-cell gift-char" maxlength="1" autocomplete="off" aria-label="Code character 6">
+     <input class="code-cell gift-char" maxlength="1" autocomplete="off" aria-label="Code character 7">
+     <input class="code-cell gift-char" maxlength="1" autocomplete="off" aria-label="Code character 8">
+    </div>
+   </div>
 
-  <script>
-    const form = document.getElementById("loginForm");
-    const button = document.getElementById("submitButton");
-    const message = document.getElementById("message");
+   <div class="code-preview">
+    <div class="preview-heading">
+     <span>CODE PREVIEW</span>
+     <span>EXAMPLE FORMAT</span>
+    </div>
+    <div class="preview-code" aria-label="Example gift code format">
+     <span class="preview-char">F</span><span class="preview-char">V</span><span class="preview-char">R</span>
+     <span class="preview-dash">-</span>
+     <span class="preview-char">A</span><span class="preview-char">B</span><span class="preview-char">C</span><span class="preview-char">D</span>
+     <span class="preview-dash">-</span>
+     <span class="preview-char">1</span><span class="preview-char">2</span><span class="preview-char">3</span><span class="preview-char">4</span>
+    </div>
+    <p class="code-hint">Your code should look like FVR-ABCD-1234. The example above is only a preview.</p>
+   </div>
 
-    async function checkSession() {
-      try {
-        const response = await fetch("/api/me", {
-          cache: "no-store",
-          credentials: "same-origin"
-        });
+   <button class="btn btn-primary" id="verifyCode">CONTINUE</button>
+   <div class="modal-message" id="modalMessage" aria-live="polite"></div>
+  </div>
 
-        if (response.ok) {
-          window.location.replace("/admin.html");
-        }
-      } catch (error) {
-        console.error("Session check failed.");
-      }
-    }
+  <!-- SUCCESS SCREEN -->
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
+  <div class="success-view" id="successView">
+   <div class="success-icon">
+    <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+   </div>
+   <h2>You've redeemed a code!</h2>
+   <p>Your gift code has been successfully redeemed. Welcome to FVREVER CLIENT.</p>
 
-      button.disabled = true;
-      button.textContent = "AUTHENTICATING...";
-      message.textContent = "";
+   <div class="downloads-box">
+    <div class="downloads-heading">
+     <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
+     <h3>FVREVER CLIENT DOWNLOADS</h3>
+    </div>
+    <div class="downloads-empty" id="releaseItems">
+     <div class="empty-icon">✧</div>
+     <strong>Loading available releases...</strong>
+     <p>Your private downloads will appear here.</p>
+    </div>
+   </div>
 
-      const username = document.getElementById("username").value;
-      const password = document.getElementById("password").value;
+   <p class="success-note">Your gift code has been used and cannot be redeemed again. Keep this window open to view this page.</p>
+  </div>
+ </div>
+</div>
 
-      try {
-        const response = await fetch("/api/login", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          credentials: "same-origin",
-          body: JSON.stringify({ username, password })
-        });
+<script>
+const translations={
+ en:{
+  navigation:"NAVIGATION",home:"Home",features:"Features",gallery:"Gallery",changelog:"Changelog",download:"Download",
+  sidebarTitle:"Made for your game.",sidebarDescription:"Your Minecraft PvP experience, with everything organized in one place.",
+  topStatus:"YOUR NEXT GAME STARTS HERE",heroEyebrow:"THE MINECRAFT PvP EXPERIENCE",heroTitle:"ENTER THE<span>FVREVER CLIENT</span>",
+  heroDescription:"Everything you need for your Minecraft experience. Manage your instances, mods, accounts and settings in one place. Make it yours. Play your way.",
+  downloadFvrever:"DOWNLOAD FVREVER",exploreFeatures:"EXPLORE FEATURES",heroFootnote:"A CLIENT THAT FEELS LIKE YOURS.",
+  featuresKicker:"WHAT'S INSIDE",featuresTitle:"Made for your way to play.",featuresDescription:"Your Minecraft setup, organized and ready. Discover the tools that make FVREVER Client your own.",
+  galleryKicker:"TAKE A LOOK",galleryTitle:"Inside FVREVER.",galleryDescription:"A closer look at the launcher and the experience around it. Screenshots can be added here as the gallery grows.",
+  updatesKicker:"WHAT'S NEW",updatesTitle:"Changelog.",updatesDescription:"Follow the latest updates and improvements to FVREVER Client.",
+  postsLoading:"Loading publications...",noPosts:"No publications yet. Check back soon.",
+  downloadKicker:"READY TO JOIN?",downloadTitle:"Your next Minecraft experience starts with FVREVER.",
+  downloadDescription:"Get access to FVREVER Client. Enter your gift code to continue to the download process.",
+  downloadButton:"DOWNLOAD FVREVER CLIENT",settingsTitle:"Preferences",languageLabel:"LANGUAGE",themeLabel:"THEME",
+  settingsNote:"Your preferences are saved automatically on this device.",
+  modalTitle:"Unlock your download",modalDescription:"Enter your FVREVER gift code to continue.",
+  continueButton:"CONTINUE",codePlaceholder:"Enter your gift code",latest:"LATEST",readMore:"READ MORE",readLess:"READ LESS",
+  ticketCooldownText:"You can send another ticket in {time}.",ticketCooldownChecking:"Checking ticket limit...",ticketsKicker:"FVREVER SUPPORT CENTER",ticketsTitle:"We’re here to help.",ticketsDescription:"Having an issue with FVREVER Client? Tell us what’s happening and our team will follow up.",
+  ticketsNote:"Direct support, clear follow-up, and a unique code to identify your request.",ticketsCardTitle:"Let’s talk. We’re here for you.",ticketsCardDescription:"Open a support request and describe the issue. You’ll receive a reference code for your case.",
+  ticketsMetaTeam:"FVREVER team support",ticketsMetaCode:"Tracking code",ticketsMetaReply:"Personalized response",ticketsCreate:"CREATE TICKET",
+  ticketModalTitle:"Create a support ticket",ticketModalDescription:"Describe your issue in as much detail as possible. We’ll send it to the FVREVER support team.",
+  ticketName:"YOUR NAME",ticketEmail:"EMAIL ADDRESS",ticketCategory:"CATEGORY",ticketChoose:"Choose a category",ticketLauncher:"Launcher issue",ticketInstall:"Installation",ticketAccount:"Account / Gift Key",ticketBug:"Bug report",ticketOther:"Other",
+  ticketSubject:"SUBJECT",ticketSubjectPlaceholder:"A short summary",ticketMessageLabel:"MESSAGE",ticketMessagePlaceholder:"Tell us what happened...",ticketNamePlaceholder:"Your name",ticketEmailPlaceholder:"you@example.com",
+  ticketSend:"SEND TICKET",ticketSending:"SENDING...",ticketReceived:"Ticket received!",ticketReceivedDescription:"Keep this reference code so you can identify your request.",ticketClose:"Close",ticketSendError:"Could not send ticket.",
+  featured:"FEATURED",dateLocale:"en-US"
+ },
+ es:{
+  navigation:"NAVEGACIÓN",home:"Inicio",features:"Funciones",gallery:"Galería",changelog:"Novedades",download:"Descargar",
+  sidebarTitle:"Hecho para tu juego.",sidebarDescription:"Tu experiencia Minecraft PvP, con todo organizado en un solo lugar.",
+  topStatus:"TU PRÓXIMA PARTIDA COMIENZA AQUÍ",heroEyebrow:"LA EXPERIENCIA MINECRAFT PvP",heroTitle:"ENTRA EN<span>FVREVER CLIENT</span>",
+  heroDescription:"Todo lo que necesitas para tu experiencia de Minecraft. Administra tus instancias, mods, cuentas y ajustes en un solo lugar. Hazlo tuyo. Juega a tu manera.",
+  downloadFvrever:"DESCARGAR FVREVER",exploreFeatures:"EXPLORAR FUNCIONES",heroFootnote:"UN CLIENT QUE SE SIENTE TUYO.",
+  featuresKicker:"QUÉ INCLUYE",featuresTitle:"Hecho para tu forma de jugar.",featuresDescription:"Tu configuración de Minecraft, organizada y lista. Descubre las herramientas que hacen de FVREVER Client algo tuyo.",
+  galleryKicker:"ÉCHALE UN VISTAZO",galleryTitle:"Dentro de FVREVER.",galleryDescription:"Una mirada más cercana al launcher y a toda la experiencia.",
+  updatesKicker:"NOVEDADES",updatesTitle:"Registro de cambios.",updatesDescription:"Sigue las últimas actualizaciones y mejoras de FVREVER Client.",
+  postsLoading:"Cargando publicaciones...",noPosts:"Todavía no hay publicaciones. Vuelve pronto.",
+  downloadKicker:"¿LISTO PARA UNIRTE?",downloadTitle:"Tu próxima experiencia de Minecraft comienza con FVREVER.",
+  downloadDescription:"Obtén acceso a FVREVER Client. Introduce tu Gift Code para continuar con la descarga.",
+  downloadButton:"DESCARGAR FVREVER CLIENT",settingsTitle:"Preferencias",languageLabel:"IDIOMA",themeLabel:"TEMA",
+  settingsNote:"Tus preferencias se guardan automáticamente en este dispositivo.",
+  modalTitle:"Desbloquea tu descarga",modalDescription:"Introduce tu Gift Code de FVREVER para continuar.",
+  continueButton:"CONTINUAR",codePlaceholder:"Introduce tu Gift Code",latest:"NUEVO",readMore:"LEER MÁS",readLess:"LEER MENOS",
+  ticketCooldownText:"Podrás enviar otro ticket en {time}.",ticketCooldownChecking:"Comprobando límite de tickets...",ticketsKicker:"CENTRO DE SOPORTE FVREVER",ticketsTitle:"Estamos aquí para ayudarte.",ticketsDescription:"¿Tienes algún problema con FVREVER Client? Cuéntanos qué sucede y nuestro equipo dará seguimiento.",
+  ticketsNote:"Soporte directo, seguimiento claro y un código único para identificar tu solicitud.",ticketsCardTitle:"Hablemos. Estamos para ayudarte.",ticketsCardDescription:"Abre una solicitud de soporte y describe el problema. Recibirás un código de referencia para consultar tu caso.",
+  ticketsMetaTeam:"Atención del equipo FVREVER",ticketsMetaCode:"Código de seguimiento",ticketsMetaReply:"Respuesta personalizada",ticketsCreate:"CREAR TICKET",
+  ticketModalTitle:"Crear un ticket de soporte",ticketModalDescription:"Describe tu problema con el mayor detalle posible. Enviaremos tu solicitud al equipo de soporte FVREVER.",
+  ticketName:"TU NOMBRE",ticketEmail:"CORREO ELECTRÓNICO",ticketCategory:"CATEGORÍA",ticketChoose:"Elige una categoría",ticketLauncher:"Problema con el launcher",ticketInstall:"Instalación",ticketAccount:"Cuenta / Gift Key",ticketBug:"Reporte de error",ticketOther:"Otro",
+  ticketSubject:"ASUNTO",ticketSubjectPlaceholder:"Un breve resumen",ticketMessageLabel:"MENSAJE",ticketMessagePlaceholder:"Cuéntanos qué ocurrió...",ticketNamePlaceholder:"Tu nombre",ticketEmailPlaceholder:"tu@correo.com",
+  ticketSend:"ENVIAR TICKET",ticketSending:"ENVIANDO...",ticketReceived:"¡Ticket recibido!",ticketReceivedDescription:"Guarda este código de referencia para identificar tu solicitud.",ticketClose:"Cerrar",ticketSendError:"No se pudo enviar el ticket.",
+  featured:"DESTACADO",dateLocale:"es-SV"
+ },
+ fr:{
+  navigation:"NAVIGATION",home:"Accueil",features:"Fonctionnalités",gallery:"Galerie",changelog:"Actualités",download:"Télécharger",
+  sidebarTitle:"Conçu pour votre jeu.",sidebarDescription:"Votre expérience Minecraft PvP, tout organisé au même endroit.",
+  topStatus:"VOTRE PROCHAINE PARTIE COMMENCE ICI",heroEyebrow:"L'EXPÉRIENCE MINECRAFT PvP",heroTitle:"ENTREZ DANS<span>FVREVER CLIENT</span>",
+  heroDescription:"Tout ce dont vous avez besoin pour Minecraft. Gérez vos instances, mods, comptes et paramètres au même endroit.",
+  downloadFvrever:"TÉLÉCHARGER FVREVER",exploreFeatures:"DÉCOUVRIR",heroFootnote:"UN CLIENT QUI VOUS RESSEMBLE.",
+  featuresKicker:"À L'INTÉRIEUR",featuresTitle:"Conçu pour votre façon de jouer.",featuresDescription:"Votre configuration Minecraft, organisée et prête.",
+  galleryKicker:"DÉCOUVRIR",galleryTitle:"À l'intérieur de FVREVER.",galleryDescription:"Découvrez le launcher et son expérience.",
+  updatesKicker:"ACTUALITÉS",updatesTitle:"Journal des modifications.",updatesDescription:"Suivez les dernières mises à jour.",
+  postsLoading:"Chargement des publications...",noPosts:"Aucune publication pour le moment.",
+  downloadKicker:"PRÊT À NOUS REJOINDRE ?",downloadTitle:"Votre prochaine expérience Minecraft commence avec FVREVER.",
+  downloadDescription:"Accédez à FVREVER Client. Entrez votre code cadeau pour continuer.",
+  downloadButton:"TÉLÉCHARGER FVREVER CLIENT",settingsTitle:"Préférences",languageLabel:"LANGUE",themeLabel:"THÈME",
+  settingsNote:"Vos préférences sont enregistrées automatiquement.",
+  modalTitle:"Débloquer le téléchargement",modalDescription:"Entrez votre code cadeau FVREVER pour continuer.",
+  continueButton:"CONTINUER",codePlaceholder:"Entrez votre code cadeau",latest:"RÉCENT",readMore:"LIRE PLUS",readLess:"LIRE MOINS",
+  ticketCooldownText:"Vous pourrez envoyer un autre ticket dans {time}.",ticketCooldownChecking:"Vérification de la limite des tickets...",ticketsKicker:"CENTRE D’ASSISTANCE FVREVER",ticketsTitle:"Nous sommes là pour vous aider.",ticketsDescription:"Un problème avec FVREVER Client ? Expliquez-nous la situation et notre équipe vous répondra.",
+  ticketsNote:"Assistance directe, suivi clair et code unique pour identifier votre demande.",ticketsCardTitle:"Parlons-en. Nous sommes là pour vous.",ticketsCardDescription:"Ouvrez une demande d’assistance et décrivez le problème. Vous recevrez un code de référence.",
+  ticketsMetaTeam:"Assistance de l’équipe FVREVER",ticketsMetaCode:"Code de suivi",ticketsMetaReply:"Réponse personnalisée",ticketsCreate:"CRÉER UN TICKET",
+  ticketModalTitle:"Créer une demande d’assistance",ticketModalDescription:"Décrivez votre problème avec autant de détails que possible. Notre équipe FVREVER recevra votre demande.",
+  ticketName:"VOTRE NOM",ticketEmail:"ADRESSE E-MAIL",ticketCategory:"CATÉGORIE",ticketChoose:"Choisir une catégorie",ticketLauncher:"Problème du launcher",ticketInstall:"Installation",ticketAccount:"Compte / Gift Key",ticketBug:"Signaler un bug",ticketOther:"Autre",
+  ticketSubject:"SUJET",ticketSubjectPlaceholder:"Un bref résumé",ticketMessageLabel:"MESSAGE",ticketMessagePlaceholder:"Expliquez-nous ce qui s’est passé...",ticketNamePlaceholder:"Votre nom",ticketEmailPlaceholder:"vous@exemple.com",
+  ticketSend:"ENVOYER",ticketSending:"ENVOI...",ticketReceived:"Demande reçue !",ticketReceivedDescription:"Conservez ce code de référence pour retrouver votre demande.",ticketClose:"Fermer",ticketSendError:"Impossible d’envoyer la demande.",
+  featured:"À LA UNE",dateLocale:"fr-FR"
+ },
+ pt:{
+  navigation:"NAVEGAÇÃO",home:"Início",features:"Recursos",gallery:"Galeria",changelog:"Novidades",download:"Baixar",
+  sidebarTitle:"Feito para o seu jogo.",sidebarDescription:"Sua experiência Minecraft PvP, com tudo organizado em um só lugar.",
+  topStatus:"SUA PRÓXIMA PARTIDA COMEÇA AQUI",heroEyebrow:"A EXPERIÊNCIA MINECRAFT PvP",heroTitle:"ENTRE NO<span>FVREVER CLIENT</span>",
+  heroDescription:"Tudo o que você precisa para sua experiência no Minecraft. Gerencie instâncias, mods, contas e configurações em um só lugar.",
+  downloadFvrever:"BAIXAR FVREVER",exploreFeatures:"EXPLORAR RECURSOS",heroFootnote:"UM CLIENT QUE TEM A SUA CARA.",
+  featuresKicker:"O QUE TEM DENTRO",featuresTitle:"Feito para o seu jeito de jogar.",featuresDescription:"Sua configuração do Minecraft, organizada e pronta.",
+  galleryKicker:"DÊ UMA OLHADA",galleryTitle:"Por dentro do FVREVER.",galleryDescription:"Uma visão mais próxima do launcher e da experiência.",
+  updatesKicker:"NOVIDADES",updatesTitle:"Registro de alterações.",updatesDescription:"Acompanhe as últimas atualizações.",
+  postsLoading:"Carregando publicações...",noPosts:"Ainda não há publicações. Volte em breve.",
+  downloadKicker:"PRONTO PARA ENTRAR?",downloadTitle:"Sua próxima experiência Minecraft começa com FVREVER.",
+  downloadDescription:"Tenha acesso ao FVREVER Client. Insira seu Gift Code para continuar.",
+  downloadButton:"BAIXAR FVREVER CLIENT",settingsTitle:"Preferências",languageLabel:"IDIOMA",themeLabel:"TEMA",
+  settingsNote:"Suas preferências são salvas automaticamente.",
+  modalTitle:"Desbloqueie seu download",modalDescription:"Insira seu Gift Code FVREVER para continuar.",
+  continueButton:"CONTINUAR",codePlaceholder:"Insira seu Gift Code",latest:"RECENTE",readMore:"LER MAIS",readLess:"LER MENOS",
+  ticketCooldownText:"Você poderá enviar outro ticket em {time}.",ticketCooldownChecking:"Verificando o limite de tickets...",ticketsKicker:"CENTRAL DE SUPORTE FVREVER",ticketsTitle:"Estamos aqui para ajudar.",ticketsDescription:"Está com algum problema no FVREVER Client? Conte o que aconteceu e nossa equipe dará retorno.",
+  ticketsNote:"Suporte direto, acompanhamento claro e um código único para identificar sua solicitação.",ticketsCardTitle:"Vamos conversar. Estamos aqui para ajudar.",ticketsCardDescription:"Abra uma solicitação de suporte e descreva o problema. Você receberá um código de referência.",
+  ticketsMetaTeam:"Atendimento da equipe FVREVER",ticketsMetaCode:"Código de acompanhamento",ticketsMetaReply:"Resposta personalizada",ticketsCreate:"CRIAR TICKET",
+  ticketModalTitle:"Criar um ticket de suporte",ticketModalDescription:"Descreva seu problema com o máximo de detalhes possível. Enviaremos sua solicitação à equipe FVREVER.",
+  ticketName:"SEU NOME",ticketEmail:"ENDEREÇO DE E-MAIL",ticketCategory:"CATEGORIA",ticketChoose:"Escolha uma categoria",ticketLauncher:"Problema no launcher",ticketInstall:"Instalação",ticketAccount:"Conta / Gift Key",ticketBug:"Relatar erro",ticketOther:"Outro",
+  ticketSubject:"ASSUNTO",ticketSubjectPlaceholder:"Um breve resumo",ticketMessageLabel:"MENSAGEM",ticketMessagePlaceholder:"Conte o que aconteceu...",ticketNamePlaceholder:"Seu nome",ticketEmailPlaceholder:"voce@exemplo.com",
+  ticketSend:"ENVIAR TICKET",ticketSending:"ENVIANDO...",ticketReceived:"Ticket recebido!",ticketReceivedDescription:"Guarde este código de referência para identificar sua solicitação.",ticketClose:"Fechar",ticketSendError:"Não foi possível enviar o ticket.",
+  featured:"DESTAQUE",dateLocale:"pt-BR"
+ }
+};
 
-        const data = await response.json();
+const $=id=>document.getElementById(id);
 
-        if (!response.ok || !data.success) {
-          throw new Error(data.error || "Login failed.");
-        }
+let currentLanguage=localStorage.getItem("fvrever-language")||"en";
+let currentTheme=localStorage.getItem("fvrever-theme")||"pink";
 
-        message.style.color = "#8ce5b0";
-        message.textContent = "Access granted. Redirecting...";
+function applyLanguage(lang){
+ if(!translations[lang])lang="en";
+ currentLanguage=lang;
+ localStorage.setItem("fvrever-language",lang);
+ document.documentElement.lang=lang;
+ $("languageSelect").value=lang;
 
-        window.location.replace("/admin.html");
+ const dict=translations[lang];
 
-      } catch (error) {
-        message.style.color = "#ff819e";
-        message.textContent = error.message || "Unable to connect.";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(dict[key])el.textContent=dict[key];
+ });
 
-        button.disabled = false;
-        button.textContent = "ACCESS DASHBOARD →";
-      }
-    });
+ document.querySelectorAll("[data-i18n-html]").forEach(el=>{
+  const key=el.dataset.i18nHtml;
+  if(dict[key])el.innerHTML=dict[key];
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  const key=el.dataset.i18nPlaceholder;
+  if(dict[key])el.placeholder=dict[key];
+ });
+ document.querySelectorAll("[data-i18n-aria]").forEach(el=>{
+  const key=el.dataset.i18nAria;
+  if(dict[key])el.setAttribute("aria-label",dict[key]);
+ });
 
-    checkSession();
-  </script>
+ $("modalTitle").textContent=dict.modalTitle;
+ $("modalDescription").textContent=dict.modalDescription;
+ $("verifyCode").textContent=dict.continueButton;
+
+ renderPosts(window.publicPosts||[]);
+}
+
+function applyTheme(theme){
+ if(!["pink","white"].includes(theme))theme="pink";
+ currentTheme=theme;
+ document.body.dataset.theme=theme;
+ $("themeSelect").value=theme;
+ localStorage.setItem("fvrever-theme",theme);
+}
+
+$("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
+$("themeSelect").addEventListener("change",e=>applyTheme(e.target.value));
+applyLanguage(currentLanguage);
+applyTheme(currentTheme);
+
+/* SETTINGS */
+
+$("settingsTrigger").onclick=()=>$("settingsPanel").classList.toggle("open");
+
+document.addEventListener("click",e=>{
+ if(!$("settingsPanel").contains(e.target)&&!$("settingsTrigger").contains(e.target)){
+  $("settingsPanel").classList.remove("open");
+ }
+});
+
+/* MOBILE MENU */
+
+const sidebar=$("sidebar");
+$("menuToggle").addEventListener("click",()=>sidebar.classList.toggle("open"));
+document.querySelectorAll(".nav-link").forEach(link=>{
+ link.addEventListener("click",()=>sidebar.classList.remove("open"));
+});
+
+/* ACTIVE NAVIGATION */
+
+const sections=document.querySelectorAll("main section[id]");
+const navLinks=document.querySelectorAll(".nav-link");
+
+const sectionObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   navLinks.forEach(link=>{
+    link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id);
+   });
+  }
+ });
+},{rootMargin:"-30% 0px -55% 0px"});
+
+sections.forEach(section=>sectionObserver.observe(section));
+
+/* SCROLL PROGRESS */
+let scrollFrame=0;
+function updateScrollProgress(){
+ if(scrollFrame)return;
+ scrollFrame=requestAnimationFrame(()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const progress=max>0?(window.scrollY/max)*100:0;
+  document.documentElement.style.setProperty("--scroll-progress",Math.min(100,Math.max(0,progress))+"%");
+  scrollFrame=0;
+ });
+}
+window.addEventListener("scroll",updateScrollProgress,{passive:true});
+window.addEventListener("resize",updateScrollProgress,{passive:true});
+updateScrollProgress();
+
+/* REVEAL ANIMATIONS */
+
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach((el,index)=>{
+ el.style.setProperty("--reveal-delay",Math.min(index%6,4)*75+"ms");
+ revealObserver.observe(el);
+});
+
+/* GIFT CODE MODAL */
+
+const modal=$("downloadModal");
+const codeInputs=[...document.querySelectorAll(".gift-char")];
+
+function showModal(){
+ modal.classList.add("show");
+ $("redeemForm").classList.remove("hidden");
+ $("successView").classList.remove("active");
+ $("modalMessage").textContent="";
+ $("modalMessage").className="modal-message";
+ setTimeout(()=>codeInputs[0].focus(),100);
+}
+
+function hideModal(){
+ modal.classList.remove("show");
+}
+
+$("openDownload").addEventListener("click",showModal);
+$("closeModal").addEventListener("click",hideModal);
+
+modal.addEventListener("click",event=>{
+ if(event.target===modal)hideModal();
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  hideModal();
+  $("settingsPanel").classList.remove("open");
+ }
+});
+
+/* INPUT HELPERS */
+
+const allowedCharacters=/^[A-HJ-NP-Z2-9]$/;
+
+function getCode(){
+ const chars=codeInputs.map(input=>input.value.toUpperCase());
+ return "FVR-"+chars.slice(0,4).join("")+"-"+chars.slice(4).join("");
+}
+
+function updateCells(){
+ codeInputs.forEach(input=>{
+  input.classList.toggle("filled",Boolean(input.value));
+ });
+}
+
+function clearInvalid(){
+ codeInputs.forEach(input=>input.classList.remove("invalid"));
+}
+
+function setCodeFromText(value){
+ const cleaned=String(value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+ let chars=cleaned;
+
+ if(chars.startsWith("FVR"))chars=chars.slice(3);
+
+ chars=chars.slice(0,8);
+
+ codeInputs.forEach((input,index)=>{
+  input.value=chars[index]||"";
+ });
+
+ updateCells();
+
+ const next=codeInputs.find(input=>!input.value);
+ (next||codeInputs[7]).focus();
+}
+
+codeInputs.forEach((input,index)=>{
+ input.addEventListener("input",()=>{
+  let value=input.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  value=value.slice(-1);
+
+  if(value&&!allowedCharacters.test(value)){
+   value="";
+  }
+
+  input.value=value;
+  clearInvalid();
+  updateCells();
+
+  if(value&&index<codeInputs.length-1){
+   codeInputs[index+1].focus();
+  }
+
+  if(codeInputs.every(cell=>cell.value)){
+   $("modalMessage").textContent="";
+  }
+ });
+
+ input.addEventListener("keydown",event=>{
+  if(event.key==="Backspace"&&!input.value&&index>0){
+   codeInputs[index-1].focus();
+  }
+
+  if(event.key==="ArrowLeft"&&index>0){
+   event.preventDefault();
+   codeInputs[index-1].focus();
+  }
+
+  if(event.key==="ArrowRight"&&index<codeInputs.length-1){
+   event.preventDefault();
+   codeInputs[index+1].focus();
+  }
+
+  if(event.key==="Enter"){
+   event.preventDefault();
+   $("verifyCode").click();
+  }
+ });
+
+ input.addEventListener("paste",event=>{
+  event.preventDefault();
+  const pasted=event.clipboardData.getData("text");
+  setCodeFromText(pasted);
+ });
+});
+
+/* SUCCESS SOUND */
+
+function playSuccessSound(){
+ try{
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContext)return;
+
+  const audio=new AudioContext();
+  const now=audio.currentTime;
+
+  const notes=[
+   {frequency:523.25,start:0,duration:.16},
+   {frequency:659.25,start:.12,duration:.18},
+   {frequency:783.99,start:.25,duration:.2},
+   {frequency:1046.5,start:.40,duration:.34}
+  ];
+
+  notes.forEach(note=>{
+   const oscillator=audio.createOscillator();
+   const gain=audio.createGain();
+
+   oscillator.type="sine";
+   oscillator.frequency.setValueAtTime(note.frequency,now+note.start);
+
+   gain.gain.setValueAtTime(0,now+note.start);
+   gain.gain.linearRampToValueAtTime(.13,now+note.start+.025);
+   gain.gain.exponentialRampToValueAtTime(.001,now+note.start+note.duration);
+
+   oscillator.connect(gain);
+   gain.connect(audio.destination);
+
+   oscillator.start(now+note.start);
+   oscillator.stop(now+note.start+note.duration+.02);
+  });
+
+  setTimeout(()=>audio.close().catch(()=>{}),1300);
+ }catch(error){
+  console.warn("Success sound unavailable:",error);
+ }
+}
+
+/* PRIVATE RELEASES */
+function formatReleaseSize(bytes){
+ const n=Number(bytes||0);if(!Number.isFinite(n)||n<=0)return "Size unavailable";
+ return (n/1024/1024).toFixed(2)+" MB";
+}
+
+async function downloadRelease(release,button,progress){
+ button.disabled=true;button.textContent="DOWNLOADING...";progress.classList.add("active");
+ const fill=progress.querySelector(".release-progress-fill"),label=progress.querySelector(".release-progress-label");
+ let responseReceived=false;
+ fill.style.width="0%";label.innerHTML='<span>Starting secure download</span><span>0%</span>';
+ try{
+  const url="/api/releases?action=download&pathname="+encodeURIComponent(release.pathname)+"&filename="+encodeURIComponent(release.filename||"FVREVER-Client");
+  const response=await fetch(url,{method:"GET",cache:"no-store",credentials:"same-origin"});
+  if(!response.ok){const message=await response.text().catch(()=>"");throw new Error(message||"Download failed ("+response.status+")");}
+  responseReceived=true;
+  const total=Number(response.headers.get("Content-Length"))||Number(release.size)||0;
+  if(!response.body||!response.body.getReader)throw new Error("This browser does not support download progress.");
+  const reader=response.body.getReader(),chunks=[];let received=0;
+  while(true){
+   const part=await reader.read();if(part.done)break;
+   chunks.push(part.value);received+=part.value.byteLength;
+   const pct=total>0?Math.max(1,Math.min(100,Math.floor(received/total*100))):0;
+   fill.style.width=pct+"%";
+   label.innerHTML='<span>'+formatReleaseSize(received)+' / '+(total?formatReleaseSize(total):"calculating")+'</span><span>'+(total?pct+"%":"Receiving")+'</span>';
+  }
+  if(total&&received<total)throw new Error("The download ended before the complete file arrived. Please contact support.");
+  fill.style.width="100%";label.innerHTML='<span>'+formatReleaseSize(received)+' · Complete</span><span>100%</span>';
+  const blob=new Blob(chunks,{type:response.headers.get("Content-Type")||"application/octet-stream"});
+  const objectUrl=URL.createObjectURL(blob),link=document.createElement("a");link.href=objectUrl;link.download=release.filename||"FVREVER-Client";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+  button.textContent="DOWNLOADED";
+ }catch(error){
+  button.disabled=responseReceived;button.textContent=responseReceived?"DOWNLOAD INTERRUPTED":"RETRY DOWNLOAD";label.textContent=error.message+" · ERROR";label.style.color="#ff8ca5";
+ }
+}
+
+async function loadPrivateReleases(){
+ const box=$("releaseItems");
+ box.className="downloads-empty";
+ box.innerHTML='<div class="empty-icon">✧</div><strong>Loading releases...</strong><p>Checking your download access.</p>';
+ try{
+  const response=await fetch("/api/releases?action=list",{method:"GET",cache:"no-store",credentials:"same-origin"});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw new Error(data.error||"No releases are available.");
+  if(!Array.isArray(data.releases)||!data.releases.length){box.className="downloads-empty";box.innerHTML='<div class="empty-icon">✧</div><strong>No downloads available yet.</strong><p>We&apos;re preparing something special. Check back soon!</p>';return;}
+  box.className="release-list";box.innerHTML="";
+  data.releases.forEach(release=>{
+   const card=document.createElement("div");card.className="release-card";
+   const icon=document.createElement("div");icon.className="release-icon";icon.textContent=release.icon||"📦";
+   const info=document.createElement("div");info.className="release-info";
+   const title=document.createElement("strong");title.textContent="v"+release.version+" · "+release.name;
+   const description=document.createElement("p");description.textContent=release.description||"FVREVER Client release";
+   const meta=document.createElement("div");meta.className="release-meta";
+   const size=document.createElement("span");size.textContent=formatReleaseSize(release.size);
+   const filename=document.createElement("span");filename.textContent=release.filename||"Launcher file";
+   meta.append(size,filename);info.append(title,description,meta);
+   const action=document.createElement("div");action.className="release-action";
+   const button=document.createElement("button");button.className="release-download";button.textContent="DOWNLOAD";
+   const progress=document.createElement("div");progress.className="release-progress";progress.innerHTML='<div class="release-progress-track"><div class="release-progress-fill"></div></div><div class="release-progress-label"><span>Ready</span><span>0%</span></div>';
+   button.addEventListener("click",()=>downloadRelease(release,button,progress));action.append(button,progress);
+   card.append(icon,info,action);box.append(card);
+  });
+ }catch(error){
+  box.className="downloads-empty";box.innerHTML="";
+  const strong=document.createElement("strong");strong.textContent="Unable to load downloads.";
+  const p=document.createElement("p");p.textContent=error.message;
+  box.append(strong,p);
+ }
+}
+
+/* SUPPORT TICKETS */
+const ticketModal=$("ticketModal");
+let ticketCooldownTimer=null;
+let ticketCooldownUntil=0;
+
+function formatTicketTime(ms){
+ const total=Math.max(0,Math.ceil(ms/1000));
+ const hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
+ return [hours,minutes,seconds].map(v=>String(v).padStart(2,"0")).join(":");
+}
+function showTicketCooldown(until){
+ ticketCooldownUntil=Number(until)||0;
+ const box=$("ticketCooldown"),button=$("submitTicket");
+ if(ticketCooldownTimer){clearInterval(ticketCooldownTimer);ticketCooldownTimer=null;}
+ if(!ticketCooldownUntil||ticketCooldownUntil<=Date.now()){
+  box.style.display="none";box.textContent="";button.disabled=false;return;
+ }
+ const update=()=>{
+  const remaining=ticketCooldownUntil-Date.now();
+  if(remaining<=0){
+   clearInterval(ticketCooldownTimer);ticketCooldownTimer=null;
+   ticketCooldownUntil=0;box.style.display="none";box.textContent="";button.disabled=false;
+   button.textContent=translations[currentLanguage].ticketSend;
+   return;
+  }
+  button.disabled=true;
+  box.style.display="block";
+  box.textContent=translations[currentLanguage].ticketCooldownText.replace("{time}",formatTicketTime(remaining));
+ };
+ update();
+ ticketCooldownTimer=setInterval(update,1000);
+}
+async function refreshTicketCooldown(){
+ const box=$("ticketCooldown");
+ box.style.display="block";
+ box.textContent=translations[currentLanguage].ticketCooldownChecking;
+ try{
+  const response=await fetch("/api/tickets?action=limit",{method:"GET",cache:"no-store",credentials:"same-origin"});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Could not check ticket limit.");
+  if(data.retryAt)showTicketCooldown(new Date(data.retryAt).getTime());
+  else showTicketCooldown(0);
+ }catch(error){
+  box.style.display="none";
+  console.warn("Ticket cooldown status unavailable:",error);
+ }
+}
+$("openTicket").addEventListener("click",()=>{
+ ticketModal.classList.add("show");
+ $("ticketForm").classList.remove("hidden");
+ $("ticketCreated").classList.add("hidden");
+ $("ticketMessage").textContent="";
+ refreshTicketCooldown();
+});
+$("closeTicket").addEventListener("click",()=>ticketModal.classList.remove("show"));
+ticketModal.addEventListener("click",e=>{if(e.target===ticketModal)ticketModal.classList.remove("show")});
+$("ticketForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,button=$("submitTicket"),message=$("ticketMessage");
+ if(ticketCooldownUntil>Date.now())return;
+ const payload=Object.fromEntries(new FormData(form).entries());
+ button.disabled=true;
+ button.textContent=translations[currentLanguage].ticketSending;
+ message.textContent="";
+ message.classList.remove("error");
+ try{
+  const response=await fetch("/api/tickets",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(payload)});
+  const data=await response.json().catch(()=>({}));
+  if(response.status===429){
+   if(data.retryAt)showTicketCooldown(new Date(data.retryAt).getTime());
+   throw new Error(data.error||translations[currentLanguage].ticketCooldownText.replace("{time}",formatTicketTime((data.remainingSeconds||86400)*1000)));
+  }
+  if(!response.ok||!data.success)throw new Error(data.error||translations[currentLanguage].ticketSendError);
+  $("ticketCode").textContent=data.ticketCode;
+  form.classList.add("hidden");
+  $("ticketCreated").classList.remove("hidden");
+  if(data.retryAt)showTicketCooldown(new Date(data.retryAt).getTime());
+  else showTicketCooldown(Date.now()+24*60*60*1000);
+ }catch(error){
+  message.textContent=error.message;
+  message.classList.add("error");
+ }finally{
+  if(!ticketCooldownUntil||ticketCooldownUntil<=Date.now()){
+   button.disabled=false;
+   button.textContent=translations[currentLanguage].ticketSend;
+  }
+ }
+});
+/* REDEEM CODE */
+
+let redeeming=false;
+
+async function redeemCode(){
+ if(redeeming)return;
+
+ const code=getCode();
+ const message=$("modalMessage");
+
+ if(codeInputs.some(input=>!input.value)){
+  message.textContent="Please complete all the code characters.";
+  message.className="modal-message error";
+  const firstEmpty=codeInputs.find(input=>!input.value);
+  if(firstEmpty)firstEmpty.focus();
+  return;
+ }
+
+ redeeming=true;
+
+ const button=$("verifyCode");
+ button.disabled=true;
+ button.textContent="VERIFYING...";
+ message.textContent="Checking your gift code...";
+ message.className="modal-message";
+
+ try{
+  const response=await fetch("/api/redeem-gift-code",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   cache:"no-store",
+   body:JSON.stringify({code})
+  });
+
+  const result=await response.json().catch(()=>({}));
+
+  if(!response.ok||!result.success){
+   message.textContent=result.error||"This gift code could not be redeemed.";
+   message.className="modal-message error";
+
+   codeInputs.forEach(input=>input.classList.add("invalid"));
+
+   redeeming=false;
+   button.disabled=false;
+   button.textContent=translations[currentLanguage].continueButton;
+   return;
+  }
+
+  /* SUCCESS */
+
+  $("redeemForm").classList.add("hidden");
+  $("successView").classList.add("active");
+  await loadPrivateReleases();
+
+  playSuccessSound();
+
+ }catch(error){
+  console.error("Gift code redemption error:",error);
+  message.textContent="Unable to connect. Please try again.";
+  message.className="modal-message error";
+
+  redeeming=false;
+  button.disabled=false;
+  button.textContent=translations[currentLanguage].continueButton;
+ }
+}
+
+$("verifyCode").addEventListener("click",redeemCode);
+
+/* PUBLIC GALLERY */
+
+const galleryDefaults=[
+ {category:"LAUNCHER",title:"Your Minecraft Hub",description:"Launcher interface preview coming soon."},
+ {category:"CUSTOMIZATION",title:"Make It Yours",description:"Explore your personalized setup."},
+ {category:"MODS",title:"Your Mod Collection",description:"Keep your mods organized."},
+ {category:"SETTINGS",title:"Your Perfect Setup",description:"Configure your game your way."}
+];
+
+function normalizePublicGallery(raw){
+ const slots=[null,null,null,null];
+ if(!Array.isArray(raw))return slots;
+
+ raw.forEach((item,index)=>{
+  if(!item)return;
+  const n=Number(item.slot);
+  const slot=Number.isInteger(n)&&n>=1&&n<=4?n-1:index;
+  if(slot>=0&&slot<4)slots[slot]=item;
+ });
+
+ return slots;
+}
+
+function createGalleryCard(item,index){
+ const fallback=galleryDefaults[index];
+ const card=document.createElement("article");
+ card.className="gallery-card reveal";
+
+ if(item&&item.url){
+  const image=document.createElement("img");
+  image.src=item.url;
+  image.alt=item.title||"FVREVER Client screenshot";
+  image.loading="lazy";
+
+  const zoom=Math.max(100,Math.min(250,Number(item.zoom)||100));
+  card.style.setProperty("--gallery-zoom",zoom/100);
+  card.style.setProperty("--hover-zoom",Math.max(1.04,zoom/100));
+  card.style.setProperty("--gallery-position",(Number(item.positionX)||50)+"% "+(Number(item.positionY)||50)+"%");
+  image.onerror=()=>image.remove();
+  card.append(image);
+ }
+
+ const details=document.createElement("div");
+ details.className="gallery-placeholder";
+
+ const category=document.createElement("span");
+ category.textContent=String(index+1).padStart(2,"0")+" / "+(item?.category||fallback.category).toUpperCase();
+
+ const title=document.createElement("h3");
+ title.textContent=item?.title||fallback.title;
+
+ const description=document.createElement("p");
+ description.textContent=item?.description||fallback.description;
+
+ details.append(category,title,description);
+ card.append(details);
+
+ return card;
+}
+
+async function loadPublicGallery(){
+ const grid=$("galleryGrid");
+ if(!grid)return;
+
+ try{
+  const response=await fetch("/api/content",{method:"GET",cache:"no-store"});
+  if(!response.ok)throw new Error("Could not load content.");
+
+  const content=await response.json();
+  const slots=normalizePublicGallery(content.gallery);
+
+  grid.replaceChildren();
+
+  slots.forEach((item,index)=>{
+   grid.append(createGalleryCard(item,index));
+  });
+
+  grid.querySelectorAll(".reveal").forEach(element=>revealObserver.observe(element));
+
+ }catch(error){
+  console.warn("FVREVER: gallery loading error:",error);
+ }
+}
+
+/* PUBLICATIONS */
+
+window.publicPosts=[];
+
+function postText(post,field){
+ const translated=post.translations?.[currentLanguage]||{};
+ const original=post.translations?.[post.originalLanguage]||
+  post.translations?.en||post.translations?.es||{};
+
+ return String(translated[field]||original[field]||post[field]||"");
+}
+
+function renderPosts(posts){
+ window.publicPosts=Array.isArray(posts)?posts:[];
+ const list=$("postsList");
+ if(!list)return;
+
+ list.replaceChildren();
+
+ const published=window.publicPosts
+  .filter(p=>p&&p.status==="published")
+  .sort((a,b)=>{
+   if(Boolean(a.featured)!==Boolean(b.featured))return a.featured?-1:1;
+   return new Date(b.date||0)-new Date(a.date||0);
+  });
+
+ if(!published.length){
+  const empty=document.createElement("div");
+  empty.className="post-empty";
+  empty.textContent=translations[currentLanguage].noPosts;
+  list.append(empty);
+  return;
+ }
+
+ published.forEach(post=>{
+  const card=document.createElement("article");
+  card.className="update-card"+(post.featured?" post-featured":"");
+
+  const badge=document.createElement("span");
+  badge.className="version";
+  badge.textContent=post.version?("v"+post.version):translations[currentLanguage].latest;
+
+  const content=document.createElement("div");
+  content.style.minWidth="0";
+  content.style.flex="1";
+
+  const meta=document.createElement("div");
+  meta.className="post-meta";
+
+  const cat=document.createElement("span");
+  cat.className="post-category";
+
+  const categories={
+   en:{update:"Update",announcement:"Announcement",fix:"Fix",news:"News"},
+   es:{update:"Actualización",announcement:"Anuncio",fix:"Corrección",news:"Noticias"},
+   fr:{update:"Mise à jour",announcement:"Annonce",fix:"Correction",news:"Actualités"},
+   pt:{update:"Atualização",announcement:"Anúncio",fix:"Correção",news:"Notícias"}
+  };
+
+  cat.textContent=categories[currentLanguage]?.[post.category]||"News";
+  meta.append(cat);
+
+  if(post.featured){
+   const featured=document.createElement("span");
+   featured.textContent=translations[currentLanguage].featured;
+   meta.append(featured);
+  }
+
+  if(post.date){
+   const date=document.createElement("span");
+   const d=new Date(post.date);
+   date.textContent=isNaN(d)?"":d.toLocaleDateString(translations[currentLanguage].dateLocale);
+   meta.append(date);
+  }
+
+  const title=document.createElement("h3");
+  title.textContent=postText(post,"title");
+
+  const excerpt=document.createElement("p");
+  excerpt.textContent=postText(post,"excerpt")||postText(post,"description");
+
+  content.append(meta,title,excerpt);
+
+  if(post.image){
+   const image=document.createElement("img");
+   image.className="post-image";
+   image.src=post.image;
+   image.alt=postText(post,"title");
+   image.loading="lazy";
+   image.onerror=()=>image.remove();
+   content.append(image);
+  }
+
+  const bodyText=postText(post,"body");
+
+  if(bodyText){
+   const body=document.createElement("p");
+   body.className="post-body";
+   body.textContent=bodyText;
+   body.hidden=true;
+   content.append(body);
+
+   const read=document.createElement("button");
+   read.className="post-read";
+   read.textContent=translations[currentLanguage].readMore;
+
+   read.onclick=()=>{
+    body.hidden=!body.hidden;
+    read.textContent=body.hidden?translations[currentLanguage].readMore:translations[currentLanguage].readLess;
+   };
+
+   content.append(read);
+  }
+
+  card.append(badge,content);
+  list.append(card);
+  revealObserver.observe(card);
+ });
+}
+
+async function loadPublicContent(){
+ try{
+  const response=await fetch("/api/content",{cache:"no-store"});
+  if(!response.ok)throw new Error("API unavailable");
+  const data=await response.json();
+  renderPosts(data.posts||[]);
+ }catch(error){
+  console.warn("FVREVER: posts could not be loaded",error);
+  renderPosts([]);
+ }
+}
+
+async function loadEverything(){
+ await Promise.all([loadPublicGallery(),loadPublicContent()]);
+}
+
+loadEverything();
+
+/* FVREVER BACKGROUND VIDEO — public/videos/cherry.mp4 */
+(()=>{
+ const wrap=document.querySelector(".background");
+ const video=wrap?.querySelector("video");
+ const source=video?.querySelector("source");
+ if(!wrap || !video || !source) return;
+
+ // Vercel serves files inside /public from the site root.
+ source.src="/videos/cherry.mp4";
+ video.muted=true;
+ video.defaultMuted=true;
+ video.loop=true;
+ video.autoplay=true;
+ video.playsInline=true;
+ video.setAttribute("muted","");
+ video.setAttribute("autoplay","");
+ video.setAttribute("loop","");
+ video.setAttribute("playsinline","");
+ video.preload="auto";
+
+ const showVideo=()=>{
+  video.style.visibility="visible";
+  video.style.opacity="";
+ };
+ video.addEventListener("loadeddata",showVideo,{once:true});
+ video.addEventListener("canplay",showVideo);
+ video.addEventListener("error",()=>{
+  console.error("FVREVER background video failed to load:",source.src,
+   "Verify that public/videos/cherry.mp4 exists and is included in the Vercel deployment.");
+ });
+ const play=()=>{
+  const result=video.play();
+  if(result && typeof result.catch==="function"){
+   result.catch(error=>console.warn("FVREVER background autoplay was blocked:",error));
+  }
+ };
+ video.load();
+ if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",play,{once:true});
+ }else{
+  play();
+ }
+})();
+
+/* PREMIUM MICRO-INTERACTIONS */
+const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
+if(!motionQuery.matches && window.matchMedia("(pointer:fine)").matches){
+ let pointerFrame=0;
+ window.addEventListener("pointermove",event=>{
+  if(pointerFrame)return;
+  pointerFrame=requestAnimationFrame(()=>{
+   document.documentElement.style.setProperty("--pointer-x",event.clientX+"px");
+   document.documentElement.style.setProperty("--pointer-y",event.clientY+"px");
+   pointerFrame=0;
+  });
+ },{passive:true});
+}
+
+/* Close the mobile navigation when tapping outside it. */
+document.addEventListener("click",event=>{
+ if(window.innerWidth<=760 && sidebar.classList.contains("open") &&
+    !sidebar.contains(event.target) && !event.target.closest("#menuToggle")){
+  sidebar.classList.remove("open");
+ }
+});
+
+/* Keyboard accessibility for overlays. */
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  $("settingsPanel").classList.remove("open");
+  $("sidebar").classList.remove("open");
+  document.querySelectorAll(".modal.show").forEach(openModal=>openModal.classList.remove("show"));
+ }
+});
+
+</script>
+
 </body>
 </html>
