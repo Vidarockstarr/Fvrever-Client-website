@@ -638,14 +638,196 @@ body::before{content:"";position:fixed;z-index:100;top:0;left:0;width:var(--scro
  .feature-card::after,.btn::after{display:none}
 }
 
+
+/* FVREVER SIGNATURE EXPERIENCE — refined glass, depth & motion */
+:root{
+ --ease-out:cubic-bezier(.16,1,.3,1);
+ --glass:rgba(29,20,32,.58);
+ --glass-border:rgba(255,255,255,.105);
+ --pointer-x:50%;
+ --pointer-y:30%;
+}
+html{scroll-behavior:smooth;scroll-padding-top:42px}
+body{
+ text-rendering:optimizeLegibility;
+ -webkit-font-smoothing:antialiased;
+}
+body::after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ opacity:.7;
+ background:
+  radial-gradient(540px circle at var(--pointer-x) var(--pointer-y),rgba(239,91,132,.075),transparent 68%),
+  linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);
+ background-size:auto,54px 54px,54px 54px;
+ mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#100d13}
+::-webkit-scrollbar-thumb{background:linear-gradient(#a82d53,#ed789a);border:3px solid #100d13;border-radius:20px}
+::selection{background:#f08aa8;color:#190e15}
+.background video{transform:scale(1.025);will-change:transform}
+.background-glow{
+ width:clamp(360px,48vw,720px);height:clamp(360px,48vw,720px);
+ background:radial-gradient(circle,rgba(226,54,100,.18),rgba(125,49,111,.07) 42%,transparent 70%);
+}
+.sidebar{
+ background:linear-gradient(180deg,rgba(19,13,22,.94),rgba(15,11,18,.88));
+ box-shadow:18px 0 70px rgba(0,0,0,.12);
+}
+.brand{padding-bottom:36px}
+.brand-mark{
+ position:relative;isolation:isolate;
+ background:linear-gradient(145deg,#ff9ab5 0%,#ed4167 54%,#9e2453 100%);
+ box-shadow:0 8px 28px rgba(237,65,103,.32),inset 0 1px rgba(255,255,255,.42);
+}
+.brand-mark::after{
+ content:"";position:absolute;inset:-5px;border-radius:17px;
+ border:1px solid rgba(255,151,180,.22);animation:brandHalo 3.4s ease-in-out infinite;
+}
+.nav-link{overflow:hidden}
+.nav-link::after{
+ content:"";position:absolute;inset:0;opacity:0;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.045),transparent);
+ transform:translateX(-100%);transition:transform .55s var(--ease-out),opacity .25s;
+}
+.nav-link:hover::after{opacity:1;transform:translateX(100%)}
+.nav-link.active{box-shadow:inset 0 0 24px rgba(237,65,103,.045)}
+.main{position:relative}
+.topbar{position:sticky;top:0;z-index:12}
+.hero{
+ min-height:min(900px,calc(100svh - 76px));
+ overflow:hidden;
+}
+.hero::after{
+ content:"";position:absolute;z-index:-1;right:5%;top:50%;
+ width:min(42vw,520px);aspect-ratio:1;border-radius:50%;
+ border:1px solid rgba(255,185,205,.075);
+ box-shadow:0 0 0 34px rgba(255,255,255,.012),0 0 0 82px rgba(255,255,255,.009),inset 0 0 90px rgba(237,65,103,.045);
+ transform:translateY(-50%);pointer-events:none;
+ animation:orbitBreath 10s ease-in-out infinite alternate;
+}
+.hero-content{max-width:850px}
+.eyebrow{
+ backdrop-filter:blur(16px);
+ box-shadow:0 8px 35px rgba(237,65,103,.08),inset 0 1px rgba(255,255,255,.08);
+}
+.eyebrow span:first-child{animation:statusPulse 2.2s ease-in-out infinite}
+.hero h1{
+ text-shadow:0 12px 60px rgba(0,0,0,.12);
+}
+.hero h1 span{
+ background-size:200% 100%;
+ animation:titleFlow 7s ease-in-out infinite;
+}
+.hero-description{max-width:550px}
+.hero-footnote{display:flex;align-items:center;gap:11px}
+.hero-footnote::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,var(--pink),transparent)}
+.btn{isolation:isolate;will-change:transform}
+.btn-primary{box-shadow:0 10px 34px rgba(225,48,91,.27),inset 0 1px rgba(255,255,255,.24)}
+.btn-primary:active,.btn-secondary:active{transform:translateY(0) scale(.985)}
+.section{overflow:clip}
+.section-heading{position:relative}
+.section-kicker{width:fit-content}
+.section-title{max-width:800px}
+.feature-grid{perspective:1000px}
+.feature-card{
+ border-color:rgba(255,255,255,.085);
+ background:linear-gradient(145deg,rgba(43,31,46,.78),rgba(19,15,23,.72));
+ box-shadow:0 12px 35px rgba(0,0,0,.08),inset 0 1px rgba(255,255,255,.035);
+ transition:transform .55s var(--ease-out),border-color .35s,box-shadow .4s,background .4s;
+}
+.feature-card:hover{
+ transform:translateY(-9px) scale(1.012);
+ border-color:rgba(255,157,185,.4);
+ box-shadow:0 25px 60px rgba(0,0,0,.25),0 0 35px rgba(237,65,103,.075),inset 0 1px rgba(255,255,255,.08);
+}
+.feature-icon{
+ background:linear-gradient(145deg,rgba(237,65,103,.19),rgba(237,65,103,.055));
+ box-shadow:inset 0 1px rgba(255,255,255,.08);
+}
+.gallery-card{
+ box-shadow:0 15px 45px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.06);
+}
+.gallery-card::before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 34%);
+ opacity:.6;
+}
+.update-card{
+ background:linear-gradient(120deg,rgba(38,28,40,.84),rgba(22,17,26,.78));
+ box-shadow:0 12px 32px rgba(0,0,0,.08);
+}
+.post-read{transition:color .2s,letter-spacing .2s}
+.post-read:hover{color:#ffd0dc;letter-spacing:.4px}
+.ticket-panel{
+ box-shadow:0 25px 75px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.055);
+}
+.download-panel{
+ box-shadow:0 30px 90px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);
+}
+.download-panel::after{
+ background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,0));
+ background-clip:text;-webkit-background-clip:text;
+}
+.footer{backdrop-filter:blur(12px)}
+.modal{overscroll-behavior:contain}
+.modal-box,.settings-panel{
+ background:linear-gradient(145deg,rgba(43,30,46,.97),rgba(24,18,29,.98));
+ backdrop-filter:blur(26px);
+ border-color:rgba(255,174,196,.16);
+}
+.settings-trigger{
+ box-shadow:0 12px 35px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);
+}
+.settings-trigger:hover{box-shadow:0 14px 38px rgba(237,65,103,.18)}
+.release-card{backdrop-filter:blur(12px)}
+.reveal{transition-duration:.85s}
+.reveal.visible{transition-delay:var(--reveal-delay,0ms)}
+@keyframes brandHalo{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.85;transform:scale(1.08)}}
+@keyframes statusPulse{0%,100%{box-shadow:0 0 7px var(--pink);opacity:1}50%{box-shadow:0 0 17px var(--pink);opacity:.65}}
+@keyframes titleFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes orbitBreath{from{opacity:.38;scale:.96}to{opacity:.8;scale:1.045}}
+@media(min-width:761px){
+ .hero-content{animation:heroEntrance 1s var(--ease-out) both}
+ .hero::after{right:3%}
+}
+@keyframes heroEntrance{from{opacity:0;transform:translate3d(0,28px,0);filter:blur(8px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@media(max-width:760px){
+ body::after{background-size:auto,38px 38px,38px 38px}
+ .hero{min-height:82svh}
+ .hero::after{width:78vw;right:-28%;top:56%;opacity:.45}
+ .sidebar{background:rgba(17,12,20,.97);backdrop-filter:blur(28px)}
+ .section{overflow:hidden}
+}
+@media(hover:none),(pointer:coarse){
+ body::after{background:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:42px 42px}
+ .feature-card:hover,.gallery-card:hover,.update-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-mark::after,.eyebrow span:first-child,.hero h1 span,.hero::after{animation:none!important}
+}
+
 </style>
+  <meta name="google-site-verification" content="qldcoawprNTbTL4zfd0WyT2LM3HirKgin1mtEFwgUcc" />
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="FVREVER Client">
+  <meta property="og:site_name" content="FVREVER Client">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FVREVER Client — Minecraft Launcher">
+  <meta property="og:description" content="Your Minecraft experience, redesigned. Manage instances, mods, accounts and settings in one place.">
+  <meta property="og:url" content="https://fvreverclient.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FVREVER Client — Minecraft Launcher">
+  <meta name="twitter:description" content="Your Minecraft experience, redesigned.">
+  <link rel="canonical" href="https://fvreverclient.vercel.app/">
 </head>
 
 <body data-theme="pink">
 
 <div class="background">
  <video autoplay muted loop playsinline>
-  <source src="/public/videos/cherry.mp4" type="video/mp4">
+  <source src="/videos/cherry.mp4" type="video/mp4">
  </video>
 </div>
 <div class="background-glow"></div>
@@ -1762,6 +1944,38 @@ const backgroundVideo=document.querySelector(".background video");
 backgroundVideo.addEventListener("error",()=>{
  backgroundVideo.style.display="none";
 });
+
+/* PREMIUM MICRO-INTERACTIONS */
+const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
+if(!motionQuery.matches && window.matchMedia("(pointer:fine)").matches){
+ let pointerFrame=0;
+ window.addEventListener("pointermove",event=>{
+  if(pointerFrame)return;
+  pointerFrame=requestAnimationFrame(()=>{
+   document.documentElement.style.setProperty("--pointer-x",event.clientX+"px");
+   document.documentElement.style.setProperty("--pointer-y",event.clientY+"px");
+   pointerFrame=0;
+  });
+ },{passive:true});
+}
+
+/* Close the mobile navigation when tapping outside it. */
+document.addEventListener("click",event=>{
+ if(window.innerWidth<=760 && sidebar.classList.contains("open") &&
+    !sidebar.contains(event.target) && !event.target.closest("#menuToggle")){
+  sidebar.classList.remove("open");
+ }
+});
+
+/* Keyboard accessibility for overlays. */
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  $("settingsPanel").classList.remove("open");
+  $("sidebar").classList.remove("open");
+  document.querySelectorAll(".modal.show").forEach(openModal=>openModal.classList.remove("show"));
+ }
+});
+
 </script>
 
 </body>
