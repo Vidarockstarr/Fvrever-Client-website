@@ -818,6 +818,125 @@ body{isolation:isolate;background:transparent}
 .background-glow{z-index:-1!important;pointer-events:none}
 main.main,.main{position:relative;z-index:1}
 .sidebar,.mobile-header{z-index:30}
+
+
+/* FVREVER — CLEANER PREMIUM FINISH */
+:root {
+  --line: rgba(255,255,255,.055);
+  --card-bg: linear-gradient(145deg, rgba(39,27,40,.76), rgba(18,14,22,.72));
+}
+
+/* Remove the tiny grid/micro-lines overlay and section divider rules */
+body::after {
+  display: none !important;
+  content: none !important;
+}
+.section,
+.footer,
+.topbar,
+.sidebar,
+.mobile-header {
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
+  border-left-color: transparent !important;
+  border-right-color: transparent !important;
+}
+.section {
+  border-top: 0 !important;
+}
+.footer {
+  border-top: 0 !important;
+}
+.topbar {
+  border-bottom: 0 !important;
+}
+
+/* Softer, more cinematic cherry-video background */
+.background {
+  background: #100b13 !important;
+}
+.background video {
+  filter: saturate(.82) brightness(.66) blur(3.5px) !important;
+  transform: scale(1.065) !important;
+  opacity: .88 !important;
+}
+.background::after {
+  background:
+    linear-gradient(90deg, rgba(13,9,16,.56), rgba(13,9,16,.34) 52%, rgba(13,9,16,.55)),
+    linear-gradient(0deg, rgba(13,9,16,.60), rgba(13,9,16,.12) 48%, rgba(13,9,16,.34)) !important;
+}
+.background-glow {
+  opacity: .72;
+  filter: blur(145px);
+}
+
+/* More cohesive glass surfaces without the technical grid look */
+.sidebar {
+  background: linear-gradient(180deg, rgba(17,12,20,.82), rgba(14,10,17,.76)) !important;
+  backdrop-filter: blur(30px) saturate(125%);
+  box-shadow: 18px 0 70px rgba(0,0,0,.16);
+}
+.topbar {
+  background: rgba(16,11,19,.18) !important;
+  backdrop-filter: blur(18px);
+}
+.feature-card,
+.update-card,
+.gallery-card,
+.ticket-panel,
+.download-panel,
+.release-card {
+  border-color: rgba(255,255,255,.075) !important;
+}
+.feature-card,
+.update-card {
+  backdrop-filter: blur(22px) saturate(120%);
+}
+.feature-card {
+  background: linear-gradient(145deg, rgba(39,27,42,.72), rgba(19,14,23,.68)) !important;
+}
+.update-card {
+  background: linear-gradient(120deg, rgba(36,25,39,.76), rgba(19,14,23,.70)) !important;
+}
+.section-heading {
+  margin-bottom: 46px;
+}
+.section-title {
+  text-shadow: 0 8px 34px rgba(0,0,0,.18);
+}
+.hero-description,
+.section-description {
+  text-shadow: 0 2px 18px rgba(0,0,0,.22);
+}
+.footer {
+  background: rgba(15,10,18,.16);
+  backdrop-filter: blur(18px);
+}
+
+/* Keep the white theme readable while retaining the softer background */
+body[data-theme="white"] .background video {
+  filter: saturate(.62) brightness(1.02) blur(3.5px) !important;
+  opacity: .42 !important;
+}
+body[data-theme="white"] .background::after {
+  background: rgba(255,248,252,.62) !important;
+}
+body[data-theme="white"] .sidebar {
+  background: rgba(255,250,253,.86) !important;
+  backdrop-filter: blur(30px) saturate(120%);
+}
+body[data-theme="white"] .section,
+body[data-theme="white"] .footer,
+body[data-theme="white"] .topbar {
+  border: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background video {
+    transform: scale(1.04) !important;
+  }
+}
+
 </style>
   <meta name="google-site-verification" content="qldcoawprNTbTL4zfd0WyT2LM3HirKgin1mtEFwgUcc" />
   <meta name="robots" content="index, follow, max-image-preview:large">
