@@ -40,7 +40,7 @@ button{cursor:pointer}
 /* BACKGROUND */
 
 .background{
- position:fixed;inset:0;z-index:-3;
+ position:fixed;inset:0;z-index:0;
  overflow:hidden;background:#17101a;
 }
 .background video{
@@ -54,7 +54,7 @@ button{cursor:pointer}
  linear-gradient(0deg,#100d13 0%,transparent 45%,rgba(16,13,19,.25));
 }
 .background-glow{
- position:fixed;z-index:-2;width:600px;height:600px;
+ position:fixed;z-index:0;width:600px;height:600px;
  border-radius:50%;background:rgba(226,54,100,.12);
  filter:blur(120px);top:5%;right:5%;pointer-events:none;
 }
@@ -117,7 +117,7 @@ button{cursor:pointer}
 
 /* MAIN */
 
-.main{margin-left:var(--sidebar);min-height:100vh}
+.main{position:relative;z-index:1;margin-left:var(--sidebar);min-height:100vh}
 .topbar{
  height:76px;display:flex;align-items:center;justify-content:flex-end;
  padding:0 6%;border-bottom:1px solid rgba(255,255,255,.055);
@@ -441,7 +441,7 @@ button{cursor:pointer}
  border:1px solid #443344;border-radius:9px;color:white;outline:none;
 }
 .settings-note{font-size:10px;color:#9c8c9b;line-height:1.6;margin-top:15px}
-.mobile-header{display:none}
+.mobile-header{display:none;z-index:15}
 
 /* ANIMATIONS */
 
@@ -1937,13 +1937,38 @@ async function loadEverything(){
 
 loadEverything();
 
-/* VIDEO FALLBACK */
+/* VIDEO BACKGROUND — preserve the cherry video and retry common deployment paths */
 
 const backgroundVideo=document.querySelector(".background video");
+const backgroundVideoSource=backgroundVideo?.querySelector("source");
 
-backgroundVideo.addEventListener("error",()=>{
- backgroundVideo.style.display="none";
-});
+if(backgroundVideo && backgroundVideoSource){
+ const videoPaths=["/videos/cherry.mp4","/public/videos/cherry.mp4"];
+ let videoPathIndex=videoPaths.indexOf(backgroundVideoSource.getAttribute("src"));
+ if(videoPathIndex<0)videoPathIndex=0;
+
+ backgroundVideo.addEventListener("error",()=>{
+  videoPathIndex++;
+  if(videoPathIndex<videoPaths.length){
+   backgroundVideoSource.src=videoPaths[videoPathIndex];
+   backgroundVideo.load();
+   const playback=backgroundVideo.play();
+   if(playback?.catch)playback.catch(()=>{});
+  }else{
+   console.warn("FVREVER: cherry background video could not be loaded. Check public/videos/cherry.mp4.");
+  }
+ });
+
+ const startBackgroundVideo=()=>{
+  const playback=backgroundVideo.play();
+  if(playback?.catch)playback.catch(()=>{});
+ };
+ if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",startBackgroundVideo,{once:true});
+ }else{
+  startBackgroundVideo();
+ }
+}
 
 /* PREMIUM MICRO-INTERACTIONS */
 const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
