@@ -328,7 +328,7 @@ body.admin-authenticated .layout{display:flex!important}
 
 <section class="section" id="releases">
 <div class="heading"><div class="eyebrow">DISTRIBUCIÓN PRIVADA</div><h1>Subir launcher</h1><p class="subtitle">Publica el instalador en el Blob privado fvrever-releases.</p></div>
-<div class="panel"><div class="notice"><strong>Privado:</strong> los instaladores no se publican como imágenes ni reciben una URL pública permanente.</div><div class="form-grid"><div class="field"><label>Versión</label><input id="uploadVersion" placeholder="1.0.0"></div><div class="field"><label>Nombre de publicación</label><input id="uploadName" placeholder="FVREVER Client Setup"></div><div class="field"><label>Icono (emoji)</label><input id="uploadIcon" maxlength="12" placeholder="🚀"></div><div class="field full"><label>Descripción</label><textarea id="uploadDescription"></textarea></div><div class="field full"><label>Archivo (.exe, .msi, .zip)</label><input id="releaseFile" type="file" accept=".exe,.msi,.zip"><small id="releaseFileInfo">Máximo permitido: 500 MB.</small></div></div><button class="btn primary" id="uploadRelease">SUBIR NUEVA VERSIÓN</button><div id="uploadProgressWrap" class="hidden"><div class="progress"><span id="uploadProgress"></span></div><p class="panel-desc" id="uploadStatus">Preparando...</p></div></div>
+<div class="panel"><div class="notice"><strong>Privado:</strong> los instaladores no se publican como imágenes ni reciben una URL pública permanente.</div><div class="form-grid"><div class="field"><label>Versión</label><input id="uploadVersion" placeholder="1.0.0"></div><div class="field"><label>Nombre de publicación</label><input id="uploadName" placeholder="FVREVER Client Setup"></div><div class="field"><label>Icono (emoji)</label><input id="uploadIcon" maxlength="12" placeholder="🚀"></div><div class="field full"><label>Descripción</label><textarea id="uploadDescription"></textarea></div><div class="field full"><label>Archivo (.exe, .msi, .zip)</label><input id="releaseFile" type="file" accept=".exe,.msi,.zip"><small id="releaseFileInfo">Máximo permitido: 5 GB.</small></div></div><button class="btn primary" id="uploadRelease">SUBIR NUEVA VERSIÓN</button><div id="uploadProgressWrap" class="hidden"><div class="progress"><span id="uploadProgress"></span></div><p class="panel-desc" id="uploadStatus">Preparando...</p></div></div>
 <div class="panel" style="margin-top:15px"><h2>Releases almacenadas</h2><p class="panel-desc">Administra las publicaciones privadas, sus iconos y descripciones.</p><div id="releaseList" class="empty">Cargando releases...</div></div>
 </section>
 
@@ -667,6 +667,22 @@ nav.forEach(b=>b.addEventListener("click",()=>showSection(b.dataset.section)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showSection(b.dataset.go)));
 $("mobileMenu").onclick=()=>sidebar.classList.toggle("open");
 
+let blobClientPromise=null;
+async function getBlobUpload(){
+ if(!blobClientPromise){
+  blobClientPromise=import("https://esm.sh/@vercel/blob@latest/client")
+   .then(module=>{
+    if(typeof module.upload!=="function")throw Error("No se pudo cargar el cliente de Vercel Blob.");
+    return module.upload;
+   })
+   .catch(error=>{
+    blobClientPromise=null;
+    throw error;
+   });
+ }
+ return blobClientPromise;
+}
+
 async function api(url,opt={}){
  FVDEBUG.api("API request: "+url,{method:opt.method||"GET"});
  let r=await fetch(url,{
@@ -879,7 +895,8 @@ async function publishSlot(i,button){
   let imageData=current?{...current}:{};
   if(file){
    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const blob=await upload("gallery/slot-"+(i+1)+"-"+Date.now()+"-"+safeName,file,{access:"public",handleUploadUrl:"/api/upload"});
+   const blobUpload=await getBlobUpload();
+   const blob=await blobUpload("gallery/slot-"+(i+1)+"-"+Date.now()+"-"+safeName,file,{access:"public",handleUploadUrl:"/api/upload"});
    imageData.url=blob.url;imageData.pathname=blob.pathname;
    FVDEBUG.upload("Imagen subida correctamente.",{slot:i+1,pathname:blob.pathname});
   }
@@ -1008,7 +1025,8 @@ async function savePost(){
   let image=$("postImageUrl").value.trim();
   if(postImageFile){
    const safeName=postImageFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const blob=await upload("posts/"+Date.now()+"-"+safeName,postImageFile,{access:"public",handleUploadUrl:"/api/upload"});
+   const blobUpload=await getBlobUpload();
+   const blob=await blobUpload("posts/"+Date.now()+"-"+safeName,postImageFile,{access:"public",handleUploadUrl:"/api/upload"});
    image=blob.url;
    FVDEBUG.upload("Imagen de publicación subida correctamente.",{pathname:blob.pathname});
   }
@@ -1119,60 +1137,98 @@ function formatFileSize(bytes){
 $("releaseFile").addEventListener("change",()=>{
  const file=$("releaseFile").files[0];
  $("releaseFileInfo").textContent=file
-  ? file.name+" · "+formatFileSize(file.size)+" · Máximo: 500 MB"
-  : "Máximo permitido: 500 MB.";
+  ? file.name+" · "+formatFileSize(file.size)+" · Máximo: 5 GB"
+  : "Máximo permitido: 5 GB.";
 });
 
-function uploadBlobWithProgress(url,file,onProgress){
- return new Promise((resolve,reject)=>{
-  const xhr=new XMLHttpRequest();
-  xhr.open("PUT",url,true);
-  xhr.setRequestHeader("Content-Type",file.type||"application/octet-stream");
-  xhr.upload.onprogress=event=>{
-   if(!event.lengthComputable)return;
-   const percent=Math.min(100,Math.round(event.loaded/event.total*100));
-   onProgress({loaded:event.loaded,total:event.total,percent});
-  };
-  xhr.onload=()=>{
-   if(xhr.status>=200&&xhr.status<300)resolve(xhr);
-   else reject(Error("Vercel Blob rechazó la subida ("+xhr.status+")."));
-  };
-  xhr.onerror=()=>reject(Error("Error de red durante la transferencia a Vercel Blob."));
-  xhr.onabort=()=>reject(Error("La subida fue cancelada."));
-  xhr.send(file);
- });
-}
+const MAX_RELEASE_SIZE = 5 * 1024 * 1024 * 1024; // 5 GiB
+
+$("releaseFile").addEventListener("change",()=>{
+ const file=$("releaseFile").files[0];
+ $("releaseFileInfo").textContent=file
+  ? file.name+" · "+formatFileSize(file.size)+" · Máximo: 5 GB"
+  : "Máximo permitido: 5 GB.";
+});
 
 $("uploadRelease").onclick=async()=>{
- let file=$("releaseFile").files[0],version=$("uploadVersion").value.trim(),name=$("uploadName").value.trim(),description=$("uploadDescription").value.trim(),icon=$("uploadIcon").value.trim()||"📦";
+ const file=$("releaseFile").files[0];
+ const version=$("uploadVersion").value.trim();
+ const name=$("uploadName").value.trim();
+ const description=$("uploadDescription").value.trim();
+ const icon=$("uploadIcon").value.trim()||"📦";
+
  if(!file||!version||!name)return toast("Completa versión, nombre y archivo.");
- let ext=file.name.split(".").pop().toLowerCase();
+
+ const ext=file.name.split(".").pop().toLowerCase();
  if(!["exe","msi","zip"].includes(ext))return toast("Solo EXE, MSI o ZIP.");
- if(file.size>500*1024*1024)return toast("El archivo supera 500 MB.");
- let btn=$("uploadRelease");btn.disabled=true;
- $("uploadProgressWrap").classList.remove("hidden");$("uploadProgress").style.width="0%";
- $("uploadStatus").textContent="Solicitando autorización privada... · "+formatFileSize(file.size);
- FVDEBUG.upload("Inicio de subida de launcher.",{filename:file.name,size:file.size,version});
+ if(file.size>MAX_RELEASE_SIZE)return toast("El archivo supera el límite de 5 GB.");
+
+ const btn=$("uploadRelease");
+ btn.disabled=true;
+ $("uploadProgressWrap").classList.remove("hidden");
+ $("uploadProgress").style.width="0%";
+ $("uploadStatus").textContent="Preparando subida multipart... · "+formatFileSize(file.size);
+ FVDEBUG.upload("Inicio de subida multipart del launcher.",{
+  filename:file.name,size:file.size,version,maximumSize:MAX_RELEASE_SIZE
+ });
+
  try{
-  let auth=await api("/api/releases?action=upload",{method:"POST",body:JSON.stringify({filename:file.name,version})});
-  if(!auth.success||!auth.uploadUrl)throw Error("El servidor no devolvió una URL de subida.");
-  $("uploadStatus").textContent="Transfiriendo: 0% · 0 B / "+formatFileSize(file.size);
-  FVDEBUG.upload("Autorización recibida. Iniciando transferencia.");
-  await uploadBlobWithProgress(auth.uploadUrl,file,progress=>{
-   $("uploadProgress").style.width=progress.percent+"%";
-   $("uploadStatus").textContent="Subiendo: "+progress.percent+"% · "+formatFileSize(progress.loaded)+" / "+formatFileSize(progress.total);
+  const blobUpload=await getBlobUpload();
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const pathname="releases/"+Date.now()+"-"+safeName;
+
+  $("uploadStatus").textContent="Solicitando autorización privada... · "+formatFileSize(file.size);
+  FVDEBUG.upload("Solicitando token de subida privada.",{pathname});
+
+  const blob=await blobUpload(pathname,file,{
+   access:"private",
+   handleUploadUrl:"/api/releases-upload",
+   multipart:true,
+   onUploadProgress(progress){
+    const loaded=Number(progress.loaded)||0;
+    const total=Number(progress.total)||file.size;
+    const percentage=Math.max(0,Math.min(100,Math.round(Number(progress.percentage)||0)));
+    $("uploadProgress").style.width=percentage+"%";
+    $("uploadStatus").textContent=
+     "Subiendo: "+percentage+"% · "+
+     formatFileSize(loaded)+" / "+formatFileSize(total);
+   }
   });
+
+  if(!blob||!blob.pathname)throw Error("Vercel Blob no devolvió la ruta del archivo.");
+
   $("uploadProgress").style.width="100%";
   $("uploadStatus").textContent="Transferencia completada. Guardando información...";
-  await api("/api/releases?action=manage",{method:"PUT",body:JSON.stringify({version,name,description,icon,pathname:auth.pathname,filename:file.name,uploadedAt:new Date().toISOString()})});
+  FVDEBUG.upload("Archivo recibido por Vercel Blob.",{pathname:blob.pathname});
+
+  await api("/api/releases?action=manage",{
+   method:"PUT",
+   body:JSON.stringify({
+    version,
+    name,
+    description,
+    icon,
+    pathname:blob.pathname,
+    filename:file.name,
+    uploadedAt:new Date().toISOString()
+   })
+  });
+
   await loadReleases();
   $("uploadStatus").textContent="Release publicada correctamente · "+formatFileSize(file.size);
   $("releaseFile").value="";
-  $("releaseFileInfo").textContent="Máximo permitido: 500 MB.";
-  FVDEBUG.upload("Launcher subido correctamente.",{version,filename:file.name,size:file.size});
+  $("releaseFileInfo").textContent="Máximo permitido: 5 GB.";
+  FVDEBUG.upload("Launcher subido y registrado correctamente.",{
+   version,filename:file.name,size:file.size,pathname:blob.pathname
+  });
   toast("Launcher subido correctamente.");
- }catch(e){$("uploadStatus").textContent="Error: "+e.message;FVDEBUG.error("Falló la subida del launcher.",e);toast("No se pudo subir el launcher: "+e.message);}
- finally{btn.disabled=false;}
+ }catch(e){
+  $("uploadStatus").textContent="Error: "+(e.message||"No se pudo completar la subida.");
+  FVDEBUG.error("Falló la subida multipart del launcher.",e);
+  toast("No se pudo subir el launcher: "+(e.message||"Error desconocido."));
+ }finally{
+  btn.disabled=false;
+ }
 };
 
 /* SUPPORT TICKETS */
