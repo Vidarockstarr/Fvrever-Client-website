@@ -11,7 +11,7 @@ const {
 } = require("../lib/release-access");
 
 const MANIFEST = "release-manifest.json";
-const MAX_FILE_SIZE = 500 * 1024 * 1024;
+const MAX_FILE_SIZE = 5 * 1024 * 1024 * 1024;
 const MAX_RELEASES = 3;
 const URL_VALIDITY = 10 * 60 * 1000;
 const ALLOWED_EXTENSIONS = [".exe", ".msi", ".zip"];
