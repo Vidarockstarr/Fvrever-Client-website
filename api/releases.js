@@ -252,7 +252,7 @@ async function handleUpload(req, res) {
         throw new Error("Invalid release pathname");
       }
       const filename = path.basename(pathname.slice("releases/".length));
-      if (!ALLOWED_EXTENSIONS.includes(path.extname(pathFilename).toLowerCase())) {
+      if (!ALLOWED_EXTENSIONS.includes(path.extname(filename).toLowerCase())) {
         throw new Error("Only EXE, MSI and ZIP files are allowed");
       }
       if (!multipart) {
@@ -273,7 +273,7 @@ async function handleUpload(req, res) {
       const expectedPathSuffix = "-" + safeFilename.replace(/[^a-zA-Z0-9._-]/g, "_");
       if (safeFilename !== payload.filename.trim() || safeFilename.includes("..") ||
           safeFilename.includes("/") || safeFilename.includes("\\") ||
-          !pathFilename.endsWith(expectedPathSuffix)) {
+          !filename.endsWith(expectedPathSuffix)) {
         throw new Error("Upload filename does not match the authorized path");
       }
 
