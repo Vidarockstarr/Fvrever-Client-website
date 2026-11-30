@@ -1,4 +1,5 @@
-const { get, list, del, put, issueSignedToken, presignUrl } = require("@vercel/blob");
+const { get, list, del, put, issueSignedToken } = require("@vercel/blob");
+const { handleUploadPresigned } = require("@vercel/blob/client");
 const { Readable } = require("stream");
 const path = require("path");
 const crypto = require("crypto");
@@ -13,7 +14,7 @@ const {
 const MANIFEST = "release-manifest.json";
 const MAX_FILE_SIZE = 5 * 1024 * 1024 * 1024;
 const MAX_RELEASES = 3;
-const URL_VALIDITY = 10 * 60 * 1000;
+const URL_VALIDITY = 2 * 60 * 60 * 1000;
 const ALLOWED_EXTENSIONS = [".exe", ".msi", ".zip"];
 const ALLOWED_TYPES = [
   "application/octet-stream",
@@ -233,56 +234,74 @@ async function handleUpload(req, res) {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ success: false, error: "Method not allowed" });
   }
-  if (!(await requireAdmin(req, res))) return;
-  const storeId = getReleasesStoreId();
-  let body = req.body;
-  if (typeof body === "string") body = JSON.parse(body);
-  const filename = body?.filename;
-  const version = body?.version;
-  if (typeof filename !== "string" || typeof version !== "string" || !filename.trim() || !version.trim()) {
-    return res.status(400).json({ success: false, error: "Invalid filename or version" });
-  }
-  const safeFilename = path.basename(filename.trim());
-  if (safeFilename !== filename.trim() || safeFilename.includes("..") ||
-      safeFilename.includes("/") || safeFilename.includes("\\")) {
-    return res.status(400).json({ success: false, error: "Invalid filename" });
-  }
-  if (!ALLOWED_EXTENSIONS.includes(path.extname(safeFilename).toLowerCase())) {
-    return res.status(400).json({ success: false, error: "Only EXE, MSI and ZIP files are allowed" });
-  }
 
-  const [inventory, manifest] = await Promise.all([
-    list({ prefix: "releases/", limit: 100, storeId }),
-    readManifest()
-  ]);
-  const present = new Set(inventory.blobs.map(blob => blob.pathname));
-  const releases = Object.values(manifest).filter(item => item && present.has(item.pathname));
-  if (releases.length >= MAX_RELEASES) {
-    return res.status(409).json({
-      success: false,
-      error: "Ya tienes 3 launchers almacenados. Elimina uno antes de subir otro."
-    });
-  }
+  // Vercel Blob calls this same endpoint both to request signed upload URLs
+  // and to verify the completion callback. Admin auth is checked inside
+  // getSignedToken, which only runs for a new upload authorization.
+  const result = await handleUploadPresigned({
+    body: req.body,
+    request: req,
+    webhookPublicKey: process.env.BLOB_WEBHOOK_PUBLIC_KEY,
+    getSignedToken: async (pathname, clientPayload, multipart) => {
+      const session = await readSession(req);
+      if (!session || session.sub !== "fvrever") {
+        throw new Error("Unauthorized");
+      }
 
-  const pathname = `releases/${crypto.randomUUID()}-${safeFilename}`;
-  const validUntil = Date.now() + URL_VALIDITY;
-  const signedToken = await issueSignedToken({
-    pathname, operations: ["put"], validUntil,
-    allowedContentTypes: ALLOWED_TYPES,
-    maximumSizeInBytes: MAX_FILE_SIZE,
-    storeId
+      if (!validPath(pathname)) {
+        throw new Error("Invalid release pathname");
+      }
+      const filename = path.basename(pathname.slice("releases/".length));
+      if (!ALLOWED_EXTENSIONS.includes(path.extname(pathFilename).toLowerCase())) {
+        throw new Error("Only EXE, MSI and ZIP files are allowed");
+      }
+      if (!multipart) {
+        throw new Error("Launcher uploads must use multipart transfer");
+      }
+
+      let payload;
+      try {
+        payload = JSON.parse(String(clientPayload || "{}"));
+      } catch {
+        throw new Error("Invalid upload metadata");
+      }
+      if (typeof payload.version !== "string" || !payload.version.trim() ||
+          typeof payload.filename !== "string" || !payload.filename.trim()) {
+        throw new Error("Invalid filename or version");
+      }
+      const safeFilename = path.basename(payload.filename.trim());
+      const expectedPathSuffix = "-" + safeFilename.replace(/[^a-zA-Z0-9._-]/g, "_");
+      if (safeFilename !== payload.filename.trim() || safeFilename.includes("..") ||
+          safeFilename.includes("/") || safeFilename.includes("\\") ||
+          !pathFilename.endsWith(expectedPathSuffix)) {
+        throw new Error("Upload filename does not match the authorized path");
+      }
+
+      const storeId = getReleasesStoreId();
+      const validUntil = Date.now() + URL_VALIDITY;
+      const token = await issueSignedToken({
+        pathname,
+        operations: ["put"],
+        validUntil,
+        allowedContentTypes: ALLOWED_TYPES,
+        maximumSizeInBytes: MAX_FILE_SIZE,
+        storeId
+      });
+
+      return {
+        token,
+        urlOptions: {
+          allowedContentTypes: ALLOWED_TYPES,
+          maximumSizeInBytes: MAX_FILE_SIZE,
+          validUntil,
+          addRandomSuffix: false,
+          allowOverwrite: false
+        }
+      };
+    }
   });
-  const { presignedUrl } = await presignUrl(signedToken, {
-    pathname, operation: "put", access: "private", validUntil,
-    allowedContentTypes: ALLOWED_TYPES,
-    maximumSizeInBytes: MAX_FILE_SIZE,
-    addRandomSuffix: false,
-    allowOverwrite: false
-  });
-  return res.status(200).json({
-    success: true, uploadUrl: presignedUrl, pathname,
-    filename: safeFilename, version, expiresAt: validUntil
-  });
+
+  return res.status(200).json(result);
 }
 
 module.exports = async function handler(req, res) {
@@ -306,7 +325,10 @@ module.exports = async function handler(req, res) {
     if (action === "download") return res.status(500).end("Could not download this release.");
     if (action === "list") return res.status(500).json({ success: false, error: "Could not load releases." });
     if (action === "manage") return res.status(500).json({ success: false, error: "Could not manage private releases." });
-    if (action === "upload") return res.status(500).json({ success: false, error: "No se pudo autorizar la subida del launcher." });
+    if (action === "upload") {
+      const status = error.message === "Unauthorized" ? 401 : 400;
+      return res.status(status).json({ success: false, error: error.message || "No se pudo autorizar la subida del launcher." });
+    }
     return res.status(500).json({ success: false, error: "Could not process releases request." });
   }
 };
