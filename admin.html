@@ -1134,13 +1134,6 @@ function formatFileSize(bytes){
  return value.toFixed(index===0?0:2)+" "+units[index];
 }
 
-$("releaseFile").addEventListener("change",()=>{
- const file=$("releaseFile").files[0];
- $("releaseFileInfo").textContent=file
-  ? file.name+" · "+formatFileSize(file.size)+" · Máximo: 5 GB"
-  : "Máximo permitido: 5 GB.";
-});
-
 const MAX_RELEASE_SIZE = 5 * 1024 * 1024 * 1024; // 5 GiB
 
 $("releaseFile").addEventListener("change",()=>{
@@ -1149,6 +1142,34 @@ $("releaseFile").addEventListener("change",()=>{
   ? file.name+" · "+formatFileSize(file.size)+" · Máximo: 5 GB"
   : "Máximo permitido: 5 GB.";
 });
+
+function uploadBlobWithProgress(url,file,onProgress){
+ return new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();
+  xhr.open("PUT",url,true);
+  xhr.setRequestHeader("Content-Type","application/octet-stream");
+
+  xhr.upload.addEventListener("progress",event=>{
+   if(!event.lengthComputable)return;
+   const loaded=event.loaded||0;
+   const total=event.total||file.size;
+   const percentage=Math.max(0,Math.min(100,Math.round(loaded/total*100)));
+   onProgress({loaded,total,percentage});
+  });
+
+  xhr.onload=()=>{
+   if(xhr.status>=200&&xhr.status<300){
+    resolve({status:xhr.status});
+    return;
+   }
+   reject(new Error("Vercel Blob respondió HTTP "+xhr.status+
+    (xhr.responseText?" · "+xhr.responseText.slice(0,300):"")));
+  };
+  xhr.onerror=()=>reject(new Error("Error de red durante la transferencia a Vercel Blob."));
+  xhr.onabort=()=>reject(new Error("La subida fue cancelada."));
+  xhr.send(file);
+ });
+}
 
 $("uploadRelease").onclick=async()=>{
  const file=$("releaseFile").files[0];
@@ -1167,39 +1188,40 @@ $("uploadRelease").onclick=async()=>{
  btn.disabled=true;
  $("uploadProgressWrap").classList.remove("hidden");
  $("uploadProgress").style.width="0%";
- $("uploadStatus").textContent="Preparando subida multipart... · "+formatFileSize(file.size);
- FVDEBUG.upload("Inicio de subida multipart del launcher.",{
+ $("uploadStatus").textContent="Solicitando autorización segura... · "+formatFileSize(file.size);
+ FVDEBUG.upload("Inicio de subida directa del launcher.",{
   filename:file.name,size:file.size,version,maximumSize:MAX_RELEASE_SIZE
  });
 
  try{
-  const blobUpload=await getBlobUpload();
   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const pathname="releases/"+Date.now()+"-"+safeName;
+  FVDEBUG.upload("Solicitando URL firmada para Blob.",{filename:safeName});
 
-  $("uploadStatus").textContent="Solicitando autorización privada... · "+formatFileSize(file.size);
-  FVDEBUG.upload("Solicitando token de subida privada.",{pathname});
-
-  const blob=await blobUpload(pathname,file,{
-   access:"private",
-   handleUploadUrl:"/api/releases-upload",
-   multipart:true,
-   onUploadProgress(progress){
-    const loaded=Number(progress.loaded)||0;
-    const total=Number(progress.total)||file.size;
-    const percentage=Math.max(0,Math.min(100,Math.round(Number(progress.percentage)||0)));
-    $("uploadProgress").style.width=percentage+"%";
-    $("uploadStatus").textContent=
-     "Subiendo: "+percentage+"% · "+
-     formatFileSize(loaded)+" / "+formatFileSize(total);
-   }
+  const authorization=await api("/api/releases?action=upload",{
+   method:"POST",
+   body:JSON.stringify({filename:file.name,version})
   });
 
-  if(!blob||!blob.pathname)throw Error("Vercel Blob no devolvió la ruta del archivo.");
+  if(!authorization.success||!authorization.uploadUrl||!authorization.pathname){
+   throw Error("El servidor no devolvió una autorización válida para subir el archivo.");
+  }
+
+  $("uploadStatus").textContent="Subiendo a almacenamiento privado... · 0%";
+  FVDEBUG.upload("Autorización recibida. Iniciando transferencia directa a Blob.",{
+   pathname:authorization.pathname,size:file.size
+  });
+
+  await uploadBlobWithProgress(authorization.uploadUrl,file,progress=>{
+   const percentage=progress.percentage;
+   $("uploadProgress").style.width=percentage+"%";
+   $("uploadStatus").textContent=
+    "Subiendo: "+percentage+"% · "+
+    formatFileSize(progress.loaded)+" / "+formatFileSize(progress.total);
+  });
 
   $("uploadProgress").style.width="100%";
-  $("uploadStatus").textContent="Transferencia completada. Guardando información...";
-  FVDEBUG.upload("Archivo recibido por Vercel Blob.",{pathname:blob.pathname});
+  $("uploadStatus").textContent="Transferencia completada. Verificando y guardando información...";
+  FVDEBUG.upload("Transferencia completada en Blob.",{pathname:authorization.pathname});
 
   await api("/api/releases?action=manage",{
    method:"PUT",
@@ -1208,7 +1230,7 @@ $("uploadRelease").onclick=async()=>{
     name,
     description,
     icon,
-    pathname:blob.pathname,
+    pathname:authorization.pathname,
     filename:file.name,
     uploadedAt:new Date().toISOString()
    })
@@ -1219,12 +1241,12 @@ $("uploadRelease").onclick=async()=>{
   $("releaseFile").value="";
   $("releaseFileInfo").textContent="Máximo permitido: 5 GB.";
   FVDEBUG.upload("Launcher subido y registrado correctamente.",{
-   version,filename:file.name,size:file.size,pathname:blob.pathname
+   version,filename:file.name,size:file.size,pathname:authorization.pathname
   });
   toast("Launcher subido correctamente.");
  }catch(e){
   $("uploadStatus").textContent="Error: "+(e.message||"No se pudo completar la subida.");
-  FVDEBUG.error("Falló la subida multipart del launcher.",e);
+  FVDEBUG.error("Falló la subida directa del launcher.",e);
   toast("No se pudo subir el launcher: "+(e.message||"Error desconocido."));
  }finally{
   btn.disabled=false;
